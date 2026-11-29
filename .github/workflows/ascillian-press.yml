@@ -29,7 +29,13 @@ jobs:
             patch --batch --forward --fuzz=0 -p1 -d bootstrap < "patches/esthlos-v_$p.vpatch"
           done
           cd bootstrap/esthlos-v
-          make
+          mkdir -p /tmp/loom-tools
+          cat > /tmp/loom-tools/sbcl <<'EOF'
+          #!/bin/sh
+          exec /usr/bin/sbcl --eval '(require :asdf)' "$@"
+          EOF
+          chmod +x /tmp/loom-tools/sbcl
+          PATH=/tmp/loom-tools:$PATH make
           ls -l bin
           printf abc > /tmp/ascillian-test
           bin/ksum /tmp/ascillian-test
