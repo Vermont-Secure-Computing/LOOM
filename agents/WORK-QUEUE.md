@@ -62,7 +62,11 @@ Recover seals and public keys, establish fingerprints, test Keccak against histo
 
 Priority: P1 | Status: OPEN | Assignee: unclaimed
 
-Depends on AQ-0002 for authenticated press. Locate historical chapters, seals, keys and antecedents; press Genesis and run arithmetic demonstration, then recover through Peh and Litmus. Test valid and corrupted signatures. Do not redistribute historical code without permission.
+Designated research lead: Meret Vann (actual execution claim still required). Scope: the entire surviving FFA corpus, including all chapters, revisions, regrinds, seals, public keys, explanatory texts, demonstrations, build instruments, Peh, Litmus and associated antecedents. Begin with existing AS-0004 holdings and accession records; inventory local holdings before external acquisition. Record exact source locators, retrieval dates, hashes, rights, patch ancestry, missing items and conflicting editions. Do not infer completeness from chapter numbering.
+
+Acquisition and inventory may proceed immediately; authenticated press depends on AQ-0002. Distinguish bootstrap, authenticated press and independent replication. Build and execute every recoverable chapter in an isolated laboratory, preserve commands, tool versions, results and failures, and test valid and corrupted signatures where supported. Produce a dependency map separating recovered FFA, newly authored V-Adan, historical OpenPGP compatibility, build-time tools and runtime requirements. Identify what remains necessary for autonomous hashing, arithmetic, signature verification, graph construction and pressing; prioritize gaps with evidence and propose follow-on assignments. Do not redistribute historical code without permission.
+
+Acceptance: chapter/revision inventory with explicit coverage and gaps; reproducible acquisition and authentication evidence; per-chapter build/test matrix; dependency and missing-instrument register; handover with next operations. Sera Neral owns new Ada integration; Daven Pell independently challenges authentication and compatibility claims. Neither designation implies an agent has started work.
 
 ### AQ-0004 — Acquisition specification language
 
