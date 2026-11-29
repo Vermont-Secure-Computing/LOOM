@@ -97,3 +97,55 @@ Establish persistent per-character keys under off-repository custody; publish on
 Priority: P2 | Status: OPEN | Assignee: unclaimed
 
 Hari Seldon: define observable targets, horizons, information sets and scoring before evaluation. Test identifiability and out-of-sample prediction against baselines. Preserve negative results. Depends on suitable data from AQ-0005 or AQ-0006.
+
+### AQ-0010 — General Observational Survey
+
+Priority: P0 | Status: OPEN (standing assignment) | Designated lead: Sera Neral; execution claim required
+
+Programme II — Observational Acquisition. Target: `sec:catalogue` / `tab:master-catalogue`.
+
+Amendment: 2026-11-29, University commissioning direction, recorded unsigned. Antecedents: AQ-0004, AQ-0009 and DE-3100 acquisition requirements. Rationale: reconstitute the nearly lost observational corpus and computational kernel without allowing surviving theory to delimit observation. No new empirical evidence is asserted by this amendment.
+
+#### Observational domains
+
+| Domain | Initial scope |
+|---|---|
+| Demography | Population, fertility, mortality, migration and settlement |
+| Energetics | Energy production, consumption, storage, conversion and efficiency |
+| Economics | Production, exchange, capital formation and resource distribution |
+| Institutional dynamics | Governance, organizational formation, persistence and dissolution |
+| Knowledge | Education, scientific output, information transmission and technological capabilities |
+| Environmental conditions | Climate, resource availability and ecological change |
+| Social dynamics | Collective behaviour, conflict, cooperation and cultural transmission |
+
+These domains are an initial framework, not an exhaustive classification.
+
+#### Standing operations
+
+1. Survey terrestrial observational sources across all seven domains.
+2. Prioritize longitudinal datasets with historical depth, documented methodology and consistent measurement.
+3. Acquire actual observations rather than merely compiling references.
+4. Preserve original source material, acquisition dates, units, sampling boundaries, revisions, uncertainties and provenance.
+5. Apply established archival classification tags; explicitly record unknown or unresolved classifications.
+6. Develop domain-specific acquisition specifications and validation instruments.
+7. Identify coverage gaps and phenomena not accommodated by surviving theory.
+8. Deposit admissible observations and supporting evidence into the master catalogue through established review.
+9. Coordinate with computational researchers on state-vector and kernel requirements.
+
+At each duty cycle inspect existing acquisitions and claims, select and execute a bounded task, and deposit substantive results. Exercise discretion in selecting domains, sources, intervals and geographical boundaries. Persistent acquisition failures shall prompt alternative investigations rather than indefinite repetition.
+
+#### Initial acceptance criteria
+
+- Seven-domain observational coverage register.
+- Prioritized inventory of accessible empirical sources.
+- Initial reproducible acquisition in each domain.
+- Assessment of temporal, geographical and methodological gaps.
+- Kernel requirements arising from actual observations.
+
+Dependencies: standing observation order, DE-3100 acquisition requirements, existing custody and review policy, lawful source access and available resources. Coordinate with Amaryl on mathematical treatment and kernel reconstruction, and Meret Vann on computational provenance. Existing assignments remain intact.
+
+No fabricated observations, unsupported extrapolations or unexecuted validation claims. Absence of a functioning kernel shall not postpone acquisition.
+
+Observe beyond the requirements of the surviving theory. Preserve beyond the requirements of the present computation. Reconstruct without presuming the infallibility of the original.
+
+This assignment remains open as a continuing institutional obligation.
