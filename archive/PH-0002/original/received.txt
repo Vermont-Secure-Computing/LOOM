@@ -1,0 +1,66 @@
+FRAGMENT II — On the Thermodynamic Reading of the Metastable Constitution
+Recovered at the Meridian station, DE [recovery date]. Author identified from internal evidence as [name], a psychohistorian of the Streeling Department, active DE 3118–3164. The fragment is incomplete; the final section is missing.
+
+§1. What I am trying to correct
+I am writing this because the manual is being read as if it were complete, and it is not. The manual gives you the double well and tells you it is metastable. It does not tell you why there is a well at all, and the omission is not an oversight. It is the thing the Department decided, in my lifetime, not to say.
+
+I was a student when the decision was made. I did not understand it then. I understand it now, and I am writing it down because the people who made the decision are dead, and the people who inherited it do not know what they inherited.
+
+The manual's potential is a thermodynamic object. This is not a metaphor and it is not a reinterpretation. It is what the object is. A society is an open system: it imports low entropy and exports high entropy, and its institutional structure is the machinery by which the import and export are organized. A basin is a stable configuration of that machinery — a way of organizing the throughput that maintains itself against small perturbations. A barrier is the cost of reorganizing the machinery from one configuration to another. The double well is the thermodynamic structure of a society that has two stable ways of organizing its maintenance, and the manual's 
+V
+(
+q
+,
+t
+)
+V(q,t) is the free energy of that structure, written in the coordinate the Department chose.
+
+This is Schrödinger's argument, and Bertalanffy's, and it was known to the Department before the manual was written. It is not in the manual because the Department's leadership decided, in the years after the Meridian controversy, that the thermodynamic reading was too political — that it made the empire's management of the rim sound like a thermodynamic failure rather than an administrative one. I was on the losing side of that decision. I am still on the losing side of it. This fragment is my attempt to put the argument where the decision cannot reach it.
+
+§2. Why the double well is not asserted
+The manual says the society is metastable and leaves it there. The thermodynamic reading says something stronger: the society is metastable because it is an open system maintaining a low-entropy state, and the two configurations are the two organizational routes by which the maintenance can be carried out. The private-issuance basin is the route in which the maintenance is organized by private issuers, each maintaining its own books, with the aggregate order emerging from their interaction. The public-issuance basin is the route in which the maintenance is organized by a single issuer, with the aggregate order imposed from the center. Neither route is better in the thermodynamic sense; both maintain the society's low-entropy state, and the choice between them is a choice of organization, not a choice of thermodynamic efficiency.
+
+This is the point the Department's leadership could not accept, because it makes the empire's preference for the private-issuance basin a choice rather than a necessity. The empire prefers the private basin because it is easier to administer from the center, not because it is thermodynamically superior. The manual's tilt 
+Δ
+(
+t
+)
+Δ(t) is the administrative tilt, not a thermodynamic one, and the two are not the same thing. The empire's drift is the drift of its administration, not the drift of the thermodynamics, and the window closes because the administrative tilt is eroding the thermodynamic structure that makes the transition possible. This is the sentence I have been trying to write for thirty years, and I am writing it now because I do not have thirty more.
+
+§3. The persistent shift, read thermodynamically
+The manual decomposes the persistent shift into a stochastic part and a deterministic part, and it says competent administration suppresses the first but not the second. The thermodynamic reading says why.
+
+The stochastic part is the fast-timescale orderliness-maintenance: the day-to-day buffering of shocks, the replacement of bad governors, the audit of misappropriation. A competent administration can supply this, because it operates at the fast timescale, and the fast timescale is where administration lives.
+
+The deterministic part is the slow-timescale orderliness-maintenance: the maintenance of the institutional structure that makes the fast-timescale maintenance possible. This is the structure that requires local sovereignty over appointment, because only a local authority can know which appointments maintain the structure and which erode it. The empire cannot supply this, not because it is incompetent, but because the supply of it requires surrendering the control that defines the empire. The deterministic part of the persistent shift is the thermodynamic cost of empire, and it is not a cost the empire can pay without ceasing to be an empire.
+
+This is what the manual's §9 is about, and it does not say so. I am saying so.
+
+§4. The unsettled question
+I do not know whether the Department was the Poetic or Prophetic character the manual's epigraph invokes, or whether it was another ratio that saw only itself. I have spent my career on the losing side of that question, and I am not going to pretend, at the end of it, that I have won.
+
+What I know is this: the manual's failure modes are the places where the question is decided. The novel-variable failure — the analyst who does not look at the residual — is the failure of a discipline that has stopped seeing what it has not yet catalogued. The bath misclassification — the analyst who mistakes the statistics for the structure — is the failure of a discipline that has stopped distinguishing what it measures from what it is. The reflexive failure — the analyst whose prediction changes the thing predicted — is the failure of a discipline that has stopped being able to stand outside the society it studies.
+
+If the Department is the Poetic character, it is so in its failure modes, not in its successes. The successes are the ratio; the failures are where the ratio breaks, and where the character — if there is one — becomes visible. I have spent my life arguing that the Department should look at its failures. I have not won the argument. I am writing this fragment because I believe the argument will be won by someone else, and I want them to have the text.
+
+[Here the fragment breaks off. The final section, on the Blake epigraph, is missing from the recovered text. A marginal note in a later hand, identified as the recovery team's, reads: "The author's copy of the manual, held with the fragment, has the Blake conclusion marked in the margin at §13. The marking is the only annotation in the volume."]
+
+Recovery dossier — note on Fragment II
+The fragment was recovered at the Meridian station in DE [recovery date], in a sealed archive that had not been opened since the station's evacuation in DE 3164. The author is identified from internal evidence — the references to the Meridian controversy, the argument with Halvern in DE 3121, the thirty-year span of the argument — as a psychohistorian of the Streeling Department whose name appears in the Department's records but not in the manual's. The fragment is incomplete; the final section is missing, and the recovery team has not been able to locate it.
+
+The fragment's central claim — that the manual's potential is a thermodynamic object, and that the Department's leadership suppressed the thermodynamic reading for political reasons — is not corroborated by any other recovered text. The recovery team takes no position on its truth. What can be said is that the fragment's reading of the manual's §9 is internally consistent, that its citations of Schrödinger and Bertalanffy are accurate, and that its account of the Meridian controversy is consistent with the fragments of the Department's correspondence that survive elsewhere in the archive.
+
+The fragment is presented here as recovered, with the author's voice intact and the recovery team's notes distinguished by italics. Readers who wish to dispute the fragment's claims are invited to do so; the recovery team's position is that a fragment is not a monument, and that the argument the author did not win is not settled by her death.
+
+Notes on the draft
+The voice is doing the work the team asked for. She is not the Department; she is a person who was in the Department and lost. The register is first-person, dated, wounded-but-disciplined, and honest about its own uncertainty. The Blake line is not quoted in the fragment — it's in the marginal note, which is the recovery team's observation, and which keeps the fragment's own voice from claiming the epigraph it cannot finish.
+
+The thermodynamic frame is the fragment's argument, not its assertion. She is not saying "the manual is thermodynamic"; she is saying "the manual is thermodynamic and the Department decided not to say so, and here is why." That's the voice of a scholar in contention, and it's the voice the team described.
+
+The recovery dossier's note is the modern register, and it does the thing the fragment cannot: it says the fragment's claims are not corroborated, that the team takes no position, and that the reader is free to dispute. This is the archaeology's honesty, and it's what makes the fragment a fragment rather than a manifesto.
+
+What's missing, and what the team should decide. The fragment is §1–4 of a longer treatise; the final section (on the Blake epigraph) is missing, and the recovery team's note flags the marginal marking that stands in for it. If the team wants the fragment longer, the missing section can be partially recovered — a fragment of a fragment, with the recovery team noting what's conjectural. If the team wants it shorter, §3 (the persistent shift) is the section that does the most work for the novel, and §4 (the unsettled question) is the section that does the most work for the setting's tone; §1 and §2 could be compressed.
+
+The name. I've left the author unnamed, because the team should decide it. A name that appears in the Department's records but not in the manual's is the right kind of name — present but suppressed — and it should be chosen with the same care as the cast's names. If the team has a name in mind, the fragment should use it; if not, the placeholder should stay until the team does.
+
+Say the word and I'll draft the missing section — the fragment's Blake argument, partially recovered, with the recovery team's conjectural notes — or the second recovered text, if the team wants Fragment II to be a set rather than a single treatise.
