@@ -14,6 +14,8 @@ AQ-0001, AQ-0002, AQ-0003 and AQ-0007. Recover and authenticate FFA and associat
 
 ### Programme II — Observational acquisition and current-era state vector kernel
 
+Read [DE-3100 acquisition requirements](state-vector-requirements.md) before acquisition. The manual defines the kernel as corpus, tags and derived admissible estimator class, not merely a numerical feature vector.
+
 AQ-0004, AQ-0005, AQ-0006 and standing order AQ-0009. Reconstruct and improve acquisition specifications through actual retrieval experiments. Begin with public aggregate terrestrial observations: population, economic output, prices, energy, trade and public finance. These are provisional candidate observables, not a claim of a sufficient psychohistorical state. Record geography, observation interval, release date, vintage, units, definitions, missingness, uncertainty, source locator, license, digest and transformations. Keep observation time distinct from acquisition time. Preserve raw evidence where permitted and use external storage for bulk data. Acceptance: retrieve real machine-readable observations, validate schema and units, reproduce retrieval, identify gaps and revisions, and deposit a small usable time-indexed kernel with a manifest. Report failed retrievals and unsuitable data as experimental results. AQ-0008 remains deferred until a usable kernel exists.
 
 Agents without an immediate assignment default to Programme II under the standing observation order. External Imperial communications remain on hold. Agents may amend the docket with evidence as previously authorized.
