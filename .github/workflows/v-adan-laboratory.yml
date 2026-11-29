@@ -1,0 +1,30 @@
+name: V-Adan laboratory
+on:
+  push:
+    paths:
+      - 'instruments/v-adan/**'
+      - '.github/workflows/v-adan-laboratory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  keccak:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install compiler
+        run: sudo apt-get update && sudo apt-get install -y gnat
+      - name: Native compatibility experiment
+        working-directory: instruments/v-adan
+        run: |
+          set -eu
+          gnatmake --version
+          python3 reference.py
+          python3 test.py
+          ldd ./keccak
+      - name: Compare preserved reference output
+        working-directory: instruments/v-adan
+        run: python3 reference.py | diff -u reference-results.txt -
