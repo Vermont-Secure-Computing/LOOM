@@ -1,0 +1,23 @@
+name: AQ-0004 accession validator tests
+on:
+  push:
+    paths:
+      - 'agents/experiments/aq0004/**'
+      - '.github/workflows/aq0004-accession.yml'
+  pull_request:
+    paths:
+      - 'agents/experiments/aq0004/**'
+      - '.github/workflows/aq0004-accession.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python and environment
+        run: python3 --version
+      - name: Run synthetic validator tests
+        working-directory: agents/experiments/aq0004
+        run: python3 -m unittest -v test_validate_accession.py
