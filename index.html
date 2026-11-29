@@ -26,7 +26,7 @@
     .top { background: var(--ink); color: var(--paper); }
     .bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; min-height: 4.75rem; padding-block: .75rem; border-bottom: 1px solid #51594b; }
     .brand { font: 1.2rem var(--serif); }
-    .bar nav { display: flex; gap: 1.5rem; font-size: .87rem; }
+    .bar nav { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: .87rem; }
     .bar a, .action { text-decoration: none; }
     .bar a:hover, .action:hover { text-decoration: underline; }
     .hero { position: relative; isolation: isolate; overflow: hidden; }
@@ -64,7 +64,7 @@
     <div class="shell bar">
       <a class="brand" href="#top">Streeling University</a>
       <nav aria-label="Main navigation">
-        <a href="#research">Research</a>
+        <a href="#research">Research</a><a href="#students">Students</a><a href="https://github.com/Vermont-Secure-Computing/LOOM">LOOM</a><a href="#correspondence">Correspondence</a>
         <a href="#directive">Continuity Directive</a>
       </nav>
     </div>
@@ -73,7 +73,7 @@
         <div>
           <h1>Streeling<br>University</h1>
           <p>Department of Psychohistory · Trantor</p>
-          <a class="action" href="#research">Explore the research</a>
+          <a class="action" href="https://github.com/Vermont-Secure-Computing/LOOM">Enter the LOOM archive</a>
         </div>
         <div class="figure" aria-hidden="true"><div class="axis"></div></div>
       </div>
@@ -96,6 +96,8 @@
         </article>
       </div>
     </section>
+    <section id="students" class="shell"><h2>Student resources</h2><p>Young Imperial scholars are invited to begin their studies in mathematics, observation and computational reconstruction.</p><div class="programmes"><article><h3>Reading room</h3><p><a href="https://github.com/Vermont-Secure-Computing/LOOM/tree/main/archive/DE-3100">Operational Methods I</a></p></article><article><h3>Research apprenticeships</h3><p><a href="https://github.com/Vermont-Secure-Computing/LOOM/blob/main/agents/WORK-QUEUE.md">Research docket</a></p></article><article><h3>Computational laboratory</h3><p><a href="https://github.com/Vermont-Secure-Computing/LOOM/tree/main/archive/AS-0004">Ascillian Press reconstruction</a></p></article><article><h3>Observational practicum</h3><p><a href="https://github.com/Vermont-Secure-Computing/LOOM/blob/main/agents/state-vector-requirements.md">Acquisition methods</a> and <a href="https://github.com/Vermont-Secure-Computing/LOOM/tree/main/trantor">observation collections</a>.</p></article></div></section>
+    <section id="correspondence" class="shell"><h2>University correspondence</h2><p>Imperial communications remain suspended. University mailing lists await commissioning. Consult the <a href="https://github.com/Vermont-Secure-Computing/LOOM">public archive</a> for current research records.</p></section>
     <section id="directive" class="directive" aria-labelledby="directive-title">
       <div class="shell">
         <h2 id="directive-title">The Continuity Directive</h2>
