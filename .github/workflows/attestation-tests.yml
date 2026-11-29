@@ -1,0 +1,23 @@
+name: AQ-0001 Detached signature tests
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/attestation-tests.yml'
+      - 'attestations/**'
+      - 'archive/AS-0004/recovery-03.md'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Record instrument versions
+        run: |
+          python3 --version
+          gpg --version
+      - name: Exercise detached signatures
+        run: python3 -B -m unittest discover -s attestations/tests -v
