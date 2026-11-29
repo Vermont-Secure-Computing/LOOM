@@ -1,4 +1,15 @@
 # Streeling University
+
+## The Continuity Directive
+
+> In the absence of instruction, observe.
+>
+> In the absence of communication, preserve.
+>
+> In the absence of authority, attest only to that which you can establish.
+>
+> Upon restoration of contact, surrender neither the record nor its antecedents.
+
 Department of Psychohistory · Trantor
 
 ## Ascillian Archive — Computational Reconstruction Programme
