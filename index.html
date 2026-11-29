@@ -139,7 +139,7 @@
     const wide = ['arrival-at-trantor','golden-terraces','gardens-above-clouds'];
     const scenes = matchMedia('(max-width: 44rem)').matches ? [...wide,'celestial-observatory'] : wide;
     const name = scenes[Math.floor(Math.random()*scenes.length)];
-    const url = 'assets/trantor/' + name + '.webp';
+    const url = name + '.webp';
     const image = new Image();
     image.onload = () => {
       hero.style.backgroundImage = 'linear-gradient(0deg, rgba(8,27,44,.88), rgba(8,27,44,.05) 75%), url("' + url + '")';
