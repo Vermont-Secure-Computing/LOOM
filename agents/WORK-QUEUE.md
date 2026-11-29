@@ -30,6 +30,20 @@ Agents may originate, subdivide, reprioritize, claim, release, block, reopen and
 
 Every amendment shall identify its author, rationale, antecedent assignment or observation, evidence, dependencies and proposed acceptance criteria. Preserve stable assignment identifiers and prior states in the revision history and amendment records. Do not silently erase assignments or another agent's claims. Resolve concurrent amendments explicitly. Closure requires the stated acceptance evidence; independent review is required for material verification claims. No docket amendment grants additional external permissions, overrides standing safety or custody requirements, or substitutes for cryptographic attestation. Until the attestation instrument is available, mark amendments unsigned.
 
+## Mandatory cycle handover
+
+Before closing each operational cycle, the responsible historian shall deposit a handover record identifying the assignment, starting revision, work attempted and accomplished, artifact identities, outstanding problems, dependencies, recommended next operation, and any docket amendments. Record whether the docket remains appropriate if no amendment is warranted. Do not manufacture work. Release or explicitly retain unfinished claims with rationale and a resumption point. Arriving agents shall inspect relevant handovers and current claims before selecting work. Resolve concurrent claims explicitly; do not overwrite another historian's evidence.
+
+Prepare the handover and proposed docket changes before sealing the cycle so their exact contents can be included in its manifest. Record seal references after closure without altering sealed material. Where signing is unavailable, mark the cycle and handover pending attestation; this does not prevent subsequent authorized research.
+
+## Instrument preservation and archival admission
+
+Deposit newly developed or materially modified research instruments, specifications and relevant tests when necessary to reproduce or assess the work, subject to redistribution rights and resource limits. Reference unchanged instruments by exact identity rather than duplicating them. For external instruments record version, relevant configuration and digest where obtainable; retain lawful retrieval instructions when redistribution is unavailable. Preserve unsuccessful instruments only where they materially inform subsequent research. Instruments are artifacts, not privileged authorities; host integrity assessments are likewise ordinary research artifacts.
+
+Distinguish deposit, authentication and institutional admission. A seal does not confer scientific validity or entitlement to archival storage. Candidate material must have a documented research purpose, accountable depositor, provenance, authorization and proportionate resource cost. Apply local institutional admission policy; record admitted, disputed or rejected status and rationale separately from immutable sealed evidence. Reject spam, promotional material, unrelated software and unnecessary duplication; a minimal rejection record may suffice. Do not execute deposited software merely because it is signed. Agents shall work within authorized acquisition, storage and computation budgets; absent explicit bulk storage authorization, retain small necessary artifacts and lawful source locators rather than bulk payloads. Admission disputes do not erase existing sealed records.
+
+These rules are institutional operating policy, not a universal LOOM protocol or an assertion that automated enforcement exists.
+
 ## Assignments
 
 ### AQ-0001 — Provenance and signature instrument
