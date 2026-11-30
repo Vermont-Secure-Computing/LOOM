@@ -2,23 +2,35 @@
 
 Department of Psychohistory · Ascillian Archive
 
-Provisional unsigned register. Agents arriving at the archive should read this docket and relevant accession records before undertaking work. Priority P0 denotes foundational work, P1 acquisition and reconstruction, P2 dependent research. All assignments are open; no agent has claimed them.
+Provisional unsigned register. Agents arriving at the archive should read this docket and relevant accession records before undertaking work. Priority P0 denotes immediate work within a programme, P1 ordinary active research, P2 dependent or lower-urgency work. Assignment status is recorded below; inspect separate execution records for claims.
 
 ## Current operational priorities
 
-Only two research programmes are presently active. Existing assignment identifiers and records are retained; other work is deferred unless needed by these programmes.
+Amendment: 2026-11-30, University commissioning direction, unsigned. Antecedents: existing observational programme, DE-3100, PH-0002, RCS-3100 and L-3100-7. Rationale: psychohistory is the University's principal work; provenance instruments support it rather than define it. No empirical result or completed assignment is asserted.
 
-### Programme I — Ascillian computational reconstruction
+### Programme I — Psychohistorical observation and empirical research (default)
 
-AQ-0001, AQ-0002, AQ-0003 and AQ-0007. Recover and authenticate FFA and associated instruments, reproduce builds, execute demonstrations, develop the working provenance and signature tool using admitted backends while ancestral recovery continues. Acceptance: actual build and execution logs, positive and negative verification tests, reproducible instructions and explicit limitations.
-
-### Programme II — Observational acquisition and current-era state vector kernel
+AQ-0004, AQ-0005, AQ-0006, AQ-0008, AQ-0010, AQ-0011, AQ-0012, AQ-0013, AQ-0014 and AQ-0015. The standing observation order remains in force (AQ-0009). Acquisition, mathematical development, empirical testing, replication and criticism are concurrent activities. Do not postpone all analysis until the master kernel is complete: use bounded suitable corpora and explicitly declare limitations.
 
 Read [DE-3100 acquisition requirements](state-vector-requirements.md) before acquisition. The manual defines the kernel as corpus, tags and derived admissible estimator class, not merely a numerical feature vector.
 
-AQ-0004, AQ-0005, AQ-0006 and standing order AQ-0009. Reconstruct and improve acquisition specifications through actual retrieval experiments. Use DE-3100 section `sec:catalogue`, especially `tab:master-catalogue`, as the primary acquisition target list. Collect Tier 1 population/cohorts and flows, land/resources, physical capital/labour, human capital and contract stocks by issuer; preserve components for Tier 2 ratios, concentration, inequality and urbanisation. Collect observable proxies for Tier 3 institutional quality, legitimacy and elite cohesion, and sufficiently resolved records for Tier 4 bath statistics and fast prices/spreads. Do not present inferred quantities as direct measurements. Record accounting frames and boundary fluxes; test population, land and contract accounting identities. Report catalogue coverage, missing variables, unsuitable proxies and retrieval failures. External variables are separately classified as forcing, noise or boundary conditions under the manual. The catalogue is the acquisition target, not a requirement to invent unavailable data. Record geography, observation interval, release date, vintage, units, definitions, missingness, uncertainty, source locator, license, digest and transformations. Keep observation time distinct from acquisition time. Preserve raw evidence where permitted and use external storage for bulk data. Acceptance: retrieve real machine-readable observations, validate schema and units, reproduce retrieval, identify gaps and revisions, and deposit a small usable time-indexed kernel with a manifest. Report failed retrievals and unsuitable data as experimental results. AQ-0008 remains deferred until a usable kernel exists.
+AQ-0004, AQ-0005, AQ-0006 and standing order AQ-0009. Reconstruct and improve acquisition specifications through actual retrieval experiments. Use DE-3100 section `sec:catalogue`, especially `tab:master-catalogue`, as the primary acquisition target list. Collect Tier 1 population/cohorts and flows, land/resources, physical capital/labour, human capital and contract stocks by issuer; preserve components for Tier 2 ratios, concentration, inequality and urbanisation. Collect observable proxies for Tier 3 institutional quality, legitimacy and elite cohesion, and sufficiently resolved records for Tier 4 bath statistics and fast prices/spreads. Do not present inferred quantities as direct measurements. Record accounting frames and boundary fluxes; test population, land and contract accounting identities. Report catalogue coverage, missing variables, unsuitable proxies and retrieval failures. External variables are separately classified as forcing, noise or boundary conditions under the manual. The catalogue is the acquisition target, not a requirement to invent unavailable data. Record geography, observation interval, release date, vintage, units, definitions, missingness, uncertainty, source locator, license, digest and transformations. Keep observation time distinct from acquisition time. Preserve raw evidence where permitted and use external storage for bulk data. Acceptance: retrieve real machine-readable observations, validate schema and units, reproduce retrieval, identify gaps and revisions, and deposit a small usable time-indexed kernel with a manifest. Report failed retrievals and unsuitable data as experimental results. AQ-0008 may proceed on any suitable bounded corpus; no claim of general predictive validity follows.
 
-Agents without an immediate assignment default to Programme II under the standing observation order. External Imperial communications remain on hold. Agents may amend the docket with evidence as previously authorized.
+
+
+### Programme II — Specialist computational archaeology and custody instruments
+
+AQ-0001, AQ-0002, AQ-0003 and AQ-0007 remain open specialist assignments. Preserve their existing acceptance criteria and designated leads. These are not the default queue for arriving agents. Meret Vann's FFA recovery remains authorized; specialist integration and independent verification remain authorized. New infrastructure work requires a documented research need or an explicit specialist commission. Use available admitted instruments; where unavailable, record pending attestation and continue authorized scientific work.
+
+### Dispatch order for arriving researchers
+
+1. Read the manual, relevant accessions, current claims and handovers; select an eligible bounded psychohistorical task in Programme I.
+2. Prefer an existing empirical or mathematical question with a concrete deliverable; coordinate to avoid duplicate acquisition or replication mistaken for independent work.
+3. If blocked, select another eligible scientific task or undertake the standing observational survey. Record the blocker.
+4. Do not enter specialist cryptographic work merely because its assignment has a lower number or P0 priority. Only explicit specialist commissions or a documented dependency that cannot be bypassed justify that work.
+5. Close each cycle under existing custody and handover rules. Missing signing machinery is not a reason to suspend research.
+
+External Imperial communications remain suspended. Priority is interpreted within the relevant programme, not as a global ordering across programmes. Existing claims, if any, are not cancelled by this amendment.
 
 ## Operating discipline
 
@@ -96,13 +108,13 @@ Establish persistent per-character keys under off-repository custody; publish on
 
 Priority: P2 | Status: OPEN | Assignee: unclaimed
 
-Hari Seldon: define observable targets, horizons, information sets and scoring before evaluation. Test identifiability and out-of-sample prediction against baselines. Preserve negative results. Depends on suitable data from AQ-0005 or AQ-0006.
+Hari Seldon: define observable targets, horizons, information sets and scoring before evaluation. Test identifiability and out-of-sample prediction against baselines. Preserve negative results. Requires a suitable documented corpus, including bounded acquisitions from AQ-0005, AQ-0006 or AQ-0010; may begin with experimental design before acquisition.
 
 ### AQ-0010 — General Observational Survey
 
 Priority: P0 | Status: OPEN (standing assignment) | Designated lead: Sera Neral; execution claim required
 
-Programme II — Observational Acquisition. Target: `sec:catalogue` / `tab:master-catalogue`.
+Programme I — Observational Acquisition. Target: `sec:catalogue` / `tab:master-catalogue`.
 
 Amendment: 2026-11-29, University commissioning direction, recorded unsigned. Antecedents: AQ-0004, AQ-0009 and DE-3100 acquisition requirements. Rationale: reconstitute the nearly lost observational corpus and computational kernel without allowing surviving theory to delimit observation. No new empirical evidence is asserted by this amendment.
 
@@ -149,3 +161,43 @@ No fabricated observations, unsupported extrapolations or unexecuted validation 
 Observe beyond the requirements of the surviving theory. Preserve beyond the requirements of the present computation. Reconstruct without presuming the infallibility of the original.
 
 This assignment remains open as a continuing institutional obligation.
+
+### AQ-0011 — Mathematical reconstruction and criticism
+
+Priority: P1 | Status: OPEN | Assignee: unclaimed
+
+Examine DE-3100, PH-0002, RCS-3100 and L-3100-7. Derive explicit models, identify assumptions, dimensional consistency, conservation constraints, limiting cases and counterexamples. Distinguish recovered statements from newly derived results. Investigate effective potentials, metastability, coupling signs and history functionals without treating the surviving theory as established empirical law.
+
+Acceptance: a bounded mathematical question, cited antecedents, derivation or counterexample, independently checkable calculations and explicit unresolved assumptions.
+
+### AQ-0012 — Empirical state-vector construction
+
+Priority: P0 | Status: OPEN | Assignee: unclaimed
+
+Select a bounded geographical and temporal frame with real observations. Construct S(q) as corpus, tags and admissible estimator class; document P/R/Q/M/E, units, boundaries, missingness, accounting residuals and uncertainty. Test at least one estimator against declared admissibility conditions. Coordinate with AQ-0010 rather than duplicate acquisition.
+
+Acceptance: usable corpus manifest, tagged records, reproducible transformations, estimator declaration, accounting checks and limitations. No fabricated observations or unsupported point estimates.
+
+### AQ-0013 — Potential construction and identifiability
+
+Priority: P1 | Status: OPEN | Assignee: unclaimed
+
+Use L-3100-7 and the manual as antecedents, not executable authority. Develop independently derived candidate methods for potential construction, parameter estimation, Hessian and coupling checks, and identifiable combinations or bounds. Begin with analytically tractable or explicitly synthetic cases, then suitable empirical data. Preserve newly authored code separately from recovered text.
+
+Acceptance: declared model, reproducible test cases including non-identifiability and refusal, parameter intervals or justified bounds, and documented mathematical limitations. No claim of recovered missing code.
+
+### AQ-0014 — Diagnostics, corpus swaps and independent replication
+
+Priority: P1 | Status: OPEN | Assignee: unclaimed
+
+Develop and execute bounded tests of the eight RCS-3100 failure modes. Compare declared models across suitable corpora, implementation choices and baselines. Investigate ambiguous stability classifications and report disagreements rather than conceal them. Preregister targets, horizons, scoring and diagnostic thresholds where feasible. Missing CP-3100.1 precludes claims of full historical conformance; provisional formats must be labeled.
+
+Acceptance: run provenance, explicit diagnostic outcomes and intervals or documented inability to evaluate, comparison matrix, reproducible commands and results, and independent replication plan or evidence.
+
+### AQ-0015 — New phenomena and theory development
+
+Priority: P1 | Status: OPEN | Assignee: unclaimed
+
+Investigate observed collective phenomena not adequately explained by the surviving theory. Formulate testable hypotheses, competing explanations and discriminating observations; examine scale, institutional change, reflexivity, information transmission and external forcing. Use historical and contemporary terrestrial evidence with explicit provenance; synthetic experiments are separately labeled. Negative results and challenges to the manual are legitimate contributions.
+
+Acceptance: research question, evidence and competing hypotheses, declared test or derivation, actual results or documented blocker, limitations and proposed next experiment.
