@@ -7,6 +7,8 @@ import re
 import subprocess
 import time
 import urllib.request
+import urllib.error
+import urllib.parse
 from pathlib import Path
 import argparse
 
@@ -18,9 +20,9 @@ KEY = "/srv/streeling/registrar/custody/github.pem"
 def b64(data):
     return base64.urlsafe_b64encode(data).rstrip(b"=")
 
-def request(path, token, data=None):
+def request(path, token, data=None, method=None):
     req = urllib.request.Request("https://api.github.com"+path,
-        data=None if data is None else json.dumps(data).encode(),
+        data=None if data is None else json.dumps(data).encode(), method=method,
         headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json",
                  "X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=30) as response:
@@ -56,10 +58,18 @@ def publish(path, assignment, researcher, execute=False):
     t=token()
     root="/repos/"+REPO
     base=request(root+"/git/ref/heads/main",t)["object"]["sha"]
-    request(root+"/git/refs",t,{"ref":"refs/heads/"+branch,"sha":base})
+    try:
+        existing=request(root+"/git/ref/heads/"+branch,t)["object"]["sha"]
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404:
+            raise
+        request(root+"/git/refs",t,{"ref":"refs/heads/"+branch,"sha":base})
+    else:
+        if existing != base:
+            raise ValueError("Existing branch differs from main; inspect manually before retry")
     for name,content in [("package.bin",raw),("receipt.json",(json.dumps(manifest,indent=2)+"\n").encode())]:
         request(root+"/contents/"+prefix+"/"+name,t,{"message":"Registrar: preserve candidate "+name,
-            "content":base64.b64encode(content).decode(),"branch":branch})
+            "content":base64.b64encode(content).decode(),"branch":branch},method="PUT")
     pr=request(root+"/pulls",t,{"title":"Candidate deposit "+assignment,
         "head":branch,"base":"main","draft":True,
         "body":"Unreviewed opaque research package. Attribution and digest are in receipt.json. Do not execute or admit without independent review."})
