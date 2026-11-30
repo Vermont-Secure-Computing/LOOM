@@ -1,0 +1,222 @@
+LOOM Archive Fragment — construct.adb
+
+Recovered from the Meridian Archive, lattice store L-3100-7, opened DE [recovery]. The lattice is a Trantorian ferrite-crystal medium, standard for the Bureau's archival stores in the DE 3100s. The store's coherent regions were read by the recovery team's lattice reader; the incoherent regions are marked in the transcription. The team's conjectural readings are in brackets and italics.
+Recovery note
+
+The lattice store was recovered with the RCS-3100 folio and the fragment's author's copy of the manual, in the same sealed archive. The store is a single crystal of the Bureau's standard composition, 40 mm × 40 mm × 2 mm, with the Bureau's registry mark and the Meridian station's inventory tag intact. The crystal's coherence has decayed by approximately 31% over the eleven centuries since its inscription; the decay is concentrated in the store's lower-right quadrant, which the recovery team's reader reports as "a gradient of illegibility rather than a sharp boundary." The team has read the coherent regions directly and has reconstructed the incoherent regions by conjecture where the surviving context permits.
+
+The code is written in the Department's pre-standard notation language, which the recovery team has transcribed into a form legible to modern readers. The transcription preserves the original's line numbering, indentation, and comment style. The original's comments are in the Department's notation, which the team has rendered in italics to distinguish them from the code.
+
+The fragment is a single procedure, Construct_Potential, and its subroutines. The procedure is the construction step of the manual's §5.9, in the form the Department used before the standard's sixth edition. The recovery team notes that the procedure is not RCS-3100-compliant — the standard's §3.3 (model declaration) postdates the fragment — and that the fragment is therefore evidence of the Department's practice, not of the standard's requirements.
+construct.adb
+ada
+
+-- construct.adb
+-- Loom, revision 4.2 (pre-standard)
+-- Construction of the effective potential from a state vector.
+-- Department of Psychohistory, Streeling University, Trantor.
+-- Inscribed DE 3100. Store L-3100-7.
+
+with State_Vectors;  use State_Vectors;
+with Catalogue;      use Catalogue;
+with Forms;          use Forms;
+with Diagnostics;    use Diagnostics;
+
+procedure Construct_Potential
+  (S       : in     State_Vector;
+   Sel     : in     Selection;
+   Form_Id : in     Form_Identifier;
+   V       :    out Potential;
+   Theta   :    out Parameters;
+   D       :    out Diagnostic_Record)
+is
+   -- The procedure's contract:
+   --   S     is the state vector, tagged and audited.
+   --   Sel   is the catalogue selection: the variables and their roles.
+   --   Form_Id is the requested form, from the menu of §5.9.
+   --   V, Theta, D are the outputs: potential, parameters, diagnostics.
+   --
+   -- The procedure refuses, rather than guesses. A construction
+   -- that cannot be certified is not constructed; the diagnostic
+   -- record D states why.
+
+   Ok : Boolean := True;
+
+begin
+   -- Step 1: variable selection.
+   -- The catalogue's rules are applied in order (manual §7.10).
+   -- A variable that fails a rule is dropped; the failure is logged.
+   for Each in Sel'Range loop
+      D.Rule_Failures(Each) := Apply_Rules(Sel(Each), S);
+      if D.Rule_Failures(Each) /= No_Failure then
+         D.Dropped(Each) := True;
+      end if;
+   end loop;
+
+   -- Step 2: form selection.
+   -- The form must be admissible against the corpus's spectrum.
+   -- A form whose admissibility conditions are not met is refused,
+   -- not approximated.
+   if not Form_Admissible(Form_Id, S) then
+      D.Outcome := Form_Not_Admissible;
+      Ok := False;
+   end if;
+
+   -- Step 3: parameter estimation.
+   -- The parameters are estimated from the state vector, with
+   -- intervals. The estimation is the state-vector machinery of
+   -- §4.8, applied to the form's parameter list.
+   if Ok then
+      Estimate_Parameters(S, Form_Id, Theta, D);
+      -- [—— illegible, approximately 40 lines, lower-right quadrant ——]
+      -- The recovery team conjectures that the illegible region
+      -- contains the estimation of the off-diagonal Hessian entries,
+      -- the coupling signs, and the identifiability check. The
+      -- conjecture is supported by the surviving lines at 88–94.
+   end if;
+
+   -- Step 4: admissibility checks.
+   -- Four conditions, in order. A construction that fails any
+   -- condition is refused; the diagnostic record states which.
+   if Ok then
+      Check_Metastability(V, Theta, D);
+      Check_Coupling_Signs(V, Theta, Sel, D);
+      Check_Identifiability(S, V, Theta, D);
+      Check_Swap(S, V, Theta, D);
+   end if;
+
+   -- The outcome.
+   if Ok and then D.Outcome = Pass then
+      D.Outcome := Certified;
+   else
+      D.Outcome := Refused;
+   end if;
+
+end Construct_Potential;
+
+Subroutine fragments
+
+The store contains fragments of four subroutines. Three are substantially legible; the fourth is the recovery team's principal conjecture.
+Check_Coupling_Signs
+ada
+
+-- Check_Coupling_Signs
+-- The off-diagonal Hessian entries must have the signs the
+-- catalogue's coupling structure requires. The signs are the
+-- content of the coupling; a wrong sign is not a numerical
+-- error, it is a different model.
+
+procedure Check_Coupling_Signs
+  (V     : in     Potential;
+   Theta : in     Parameters;
+   Sel   : in     Selection;
+   D     : in out Diagnostic_Record)
+is
+   -- The coupling table, per manual §8.6.
+   -- The three-way coupling of monetary (q), land (c), and
+   -- institutional (theta) coordinates.
+   --
+   -- The table's expected signs:
+   --   V_qc < 0 : private issuance raises expropriation.
+   --   V_ct < 0 : expropriation lowers institutional quality.
+   --   V_tq < 0 : imperial coinage lowers the public tilt.
+   --
+   -- [—— illegible, approximately 12 lines ——]
+   -- The recovery team conjectures the illegible region contains
+   -- the table's declaration and the loop that compares the
+   -- constructed entries against it. The conjecture is supported
+   -- by the surviving line 212, which logs a mismatch as a
+   -- *coupling-sign failure* rather than as a numerical warning.
+
+begin
+   -- [—— illegible, approximately 20 lines ——]
+   -- Surviving fragment, lines 218–224:
+   for Each in Coupling_Pairs'Range loop
+      if Sign(V.Hessian(Coupling_Pairs(Each))) /=
+         Expected_Sign(Coupling_Pairs(Each))
+      then
+         D.Coupling_Signs(Each) := Mismatch;
+      end if;
+   end loop;
+end Check_Coupling_Signs;
+
+Check_Identifiability
+ada
+
+-- Check_Identifiability
+-- The parameters must be identifiable from the corpus. A
+-- parameter that the corpus cannot separate from another is
+-- reported as a bound, not as a point; the construction is
+-- flagged as under-identified.
+
+procedure Check_Identifiability
+  (S     : in     State_Vector;
+   V     : in     Potential;
+   Theta : in     Parameters;
+   D     : in out Diagnostic_Record)
+is
+   -- The degeneracy matrix. The corpus's Fisher information
+   -- determines which parameters are separable; the eigenvalues
+   -- of the information matrix's inverse are the parameter
+   -- variances, and a parameter whose variance exceeds the
+   -- bound's interval is unidentifiable.
+   --
+   -- [—— illegible, approximately 30 lines, the store's
+   --    most degraded region ——]
+   -- The recovery team has not reconstructed this subroutine.
+   -- The surviving lines at 301–303 state the subroutine's
+   -- *conclusion* — that the V_b / Delta degeneracy is the
+   -- paradigm case, and that the construction reports the
+   -- *combination* rather than either component — but the
+   -- procedure that reaches the conclusion is lost.
+
+begin
+   -- [—— illegible ——]
+   -- Surviving fragment, lines 301–303:
+   if Degeneracy(Theta) > Bound_Interval then
+      D.Identifiability := Under_Identified;
+      D.Reported_As    := Combination;
+   end if;
+end Check_Identifiability;
+
+Check_Swap
+ada
+
+-- Check_Swap
+-- The construction must be stable under the corpus swap.
+-- A different corpus with the same form must give a
+-- qualitatively consistent potential. The swap is the
+-- construction's robustness check; it is the step the Loom
+-- cannot do alone, and the step the analyst must supply.
+
+procedure Check_Swap
+  (S     : in     State_Vector;
+   V     : in     Potential;
+   Theta : in     Parameters;
+   D     : in out Diagnostic_Record)
+is
+   -- [—— illegible, approximately 15 lines ——]
+   -- Surviving fragment, lines 341–348:
+   if Second_Corpus_Available(S) then
+      Compare(V, Construct_Potential(S.Second, Sel, Form_Id));
+      -- The comparison's outcome is the stability classification
+      -- of §8.3: stable, sensitive, unstable.
+   else
+      D.Swap := Not_Performed;
+      -- The absence of a second corpus is not a failure;
+      -- it is a declared absence. The report states it.
+   end if;
+end Check_Swap;
+
+The recovery team's notes
+
+On the store's decay. The lattice's coherence gradient is consistent with the Bureau's standard decay model for ferrite-crystal stores of the DE 3100s: a slow loss of coherence in the lower-right quadrant, accelerating after approximately six centuries, with the loss concentrated in regions of high write-density. The code's lower-right quadrant — the identifiability check, the swap check's comparison logic — is therefore the most degraded region, and the recovery team's reconstruction is correspondingly weaker there. The team notes that this is not an accident of the store's chemistry: the high-write-density regions are the regions the Department used most, and the regions the Department used most are the regions that decayed fastest. The archive's chemistry and the Department's practice are, in this instance, the same fact.
+
+On the coupling-sign table. The table's expected signs are the imperial drift's signature, and the recovery team has been able to verify them against the manual's §8.6 and against the fragment's own description of the three-way coupling. The signs are not in doubt. What is in doubt is the table's completeness: the surviving lines declare three couplings, but the loop at 218 iterates over a set of Coupling_Pairs whose declaration is illegible. The team conjectures that the set contains at least the three declared pairs and possibly a fourth — the fragment's author refers, in her marginalia, to a "fourth coupling" whose sign she says "the Department would not put in the table." The team has not been able to determine what the fourth coupling is.
+
+On the identifiability check. This is the fragment's most significant loss. The subroutine's conclusion survives; its procedure does not. The team has reconstructed the conclusion's logic — the degeneracy matrix, the Fisher information, the bound-versus-point distinction — from the manual's §5.4 and from the fragment's §2, but the reconstruction is the team's, not the Department's. The team flags the reconstruction as conjectural and invites dispute. The team notes that the fragment's author, in her marginalia, underlines the phrase "reported as a bound, not as a point" three times, and that the underlining is the only annotation in the code fragment. The team does not know what the underlining means, but it notes it.
+
+On the swap check. The swap check's surviving fragment is the most legible part of the code, and the team has reconstructed its logic with confidence. The check's significance for the present reconstruction is that it is the step the Loom cannot perform alone — the analyst must supply the second corpus, and the analyst's supply is the construction's evidence. The fragment's author, in her argument with Halvern, cites the swap check as the reason a construction performed on a single corpus is not admissible. The team notes that the code's own comment says the same thing, in the same words, and that the comment's survival is the fragment's clearest evidence that the author and the code are of the same Department.
+Closing note
+
+The fragment is a construction procedure, and its significance for the reconstruction is not the procedure's content — the manual's §5.9 specifies the procedure, and the fragment's version is an earlier form of the same procedure — but the procedure's losses. The fragment is the recovery team's evidence that the Department's practice was not the manual's specification: the manual says what a construction must do; the code says what a construction did, and the code's gaps are the places where the doing was hardest. The identifiability check is the fragment's central loss, and the team's reconstruction of it is the reconstruction's central conjecture. The fragment is held with the RCS-3100 folio and the fragment's author's manual, and the three together are the recovery team's principal evidence for the reconstruction's argument. The argument is not settled. The fragment is.
