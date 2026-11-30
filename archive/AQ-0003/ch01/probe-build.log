@@ -1,0 +1,14 @@
+
+GNATMAKE 12.2.0
+Copyright (C) 1992-2022, Free Software Foundation, Inc.
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /home/researcher/streeling/LOOM/instruments/ffa-laboratory/genesis_probe.adb
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo/ffa_io.adb
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa/fz_arith.adb
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa/fz_type.ads
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa/word_ops.adb
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa/words.ads
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa/w_shifts.ads
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa/iron.ads
+End of compilation
+x86_64-linux-gnu-gnatbind-12 -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -x genesis_probe.ali
+x86_64-linux-gnu-gnatlink-12 genesis_probe.ali -O2 -static

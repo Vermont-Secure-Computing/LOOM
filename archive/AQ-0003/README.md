@@ -17,4 +17,4 @@ records historical Keccak compatibility on eight inputs for newly authored Ada c
 
 ## Curriculum
 
-- [Chapter 1 acquisition](ch01/acquisition.md)
+- Chapter 1 · [Acquisition](ch01/acquisition.md) · [Results and exercises](ch01/results.md)

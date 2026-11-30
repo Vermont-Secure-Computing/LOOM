@@ -1,0 +1,5 @@
+Published Genesis demo matches Python residues and flags.
+64 bits, 1060 pairs: add, sub, mux and swap PASS
+128 bits, 1088 pairs: add, sub, mux and swap PASS
+256 bits, 1088 pairs: add, sub, mux and swap PASS
+512 bits, 1088 pairs: add, sub, mux and swap PASS

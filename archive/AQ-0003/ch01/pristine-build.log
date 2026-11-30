@@ -1,0 +1,12 @@
+Compile
+   [Ada]          ffa_demo.adb
+   [Ada]          iron.ads
+   [Ada]          fz_type.ads
+   [Ada]          w_shifts.ads
+   [Ada]          words.ads
+   [Ada]          word_ops.adb
+word_ops.adb:42:04: error: pragma "Inline_Always" must appear on initial declaration of subprogram "W_Carry" defined at word_ops.ads:28
+word_ops.adb:52:04: error: pragma "Inline_Always" must appear on initial declaration of subprogram "W_Borrow" defined at word_ops.ads:32
+word_ops.adb:89:04: error: pragma "Inline_Always" must appear on initial declaration of subprogram "W_Mux" defined at word_ops.ads:36
+word_ops.adb:99:04: error: pragma "Inline_Always" must appear on initial declaration of subprogram "W_Swap" defined at word_ops.ads:40
+gprbuild: *** compilation phase failed

@@ -1,0 +1,34 @@
+
+GNATMAKE 12.2.0
+Copyright (C) 1992-2022, Free Software Foundation, Inc.
+  "genesis_probe.ali" being checked ...
+  -> "genesis_probe.ali" missing.
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /home/researcher/streeling/LOOM/instruments/ffa-laboratory/genesis_probe.adb
+  "ffa_io.ali" being checked ...
+  -> "ffa_io.ali" missing.
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo/ffa_io.adb
+  "fz_arith.ali" being checked ...
+  -> "fz_arith.ali" missing.
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa/fz_arith.adb
+  "fz_type.ali" being checked ...
+  -> "fz_type.ali" missing.
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa/fz_type.ads
+  "word_ops.ali" being checked ...
+  -> "word_ops.ali" missing.
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa/word_ops.adb
+  "words.ali" being checked ...
+  -> "words.ali" missing.
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa/words.ads
+  "w_shifts.ali" being checked ...
+  -> "w_shifts.ali" missing.
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa/w_shifts.ads
+  "iron.ali" being checked ...
+  -> "iron.ali" missing.
+x86_64-linux-gnu-gcc-12 -c -I/home/researcher/streeling/LOOM/instruments/ffa-laboratory/ -O2 -gnata -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -I- /tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa/iron.ads
+End of compilation
+x86_64-linux-gnu-gnatbind-12 -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/ffademo -I/tmp/aq0003.sgXrYNW0/ch01-compat/ffa/libffa -x genesis_probe.ali
+x86_64-linux-gnu-gnatlink-12 genesis_probe.ali -O2 -static
+/usr/bin/ld: cannot find -lgnat-12: No such file or directory
+collect2: error: ld returned 1 exit status
+x86_64-linux-gnu-gnatlink-12: error when calling /tmp/aq0003.sgXrYNW0/toolchain/usr/bin/x86_64-linux-gnu-gcc-12
+gnatmake: *** link failed.
