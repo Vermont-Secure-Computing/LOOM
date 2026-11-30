@@ -1,0 +1,42 @@
+name: AS-0004 Press trial
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  press:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y sbcl gnupg patch make gawk
+      - name: Acquire historical patches
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p patches bootstrap
+          for p in genesis keccak gpg patch toposort defsystem gpg-fix main makefile-and-vdiff; do
+            f=esthlos-v_$p.vpatch
+            curl --fail --location --retry 2 --connect-timeout 15 --max-time 90 "https://web.archive.org/web/20240723030915id_/http://btc.info.gf/devel/lisp/esthlos-v/patches/$f" -o "patches/$f"
+            grep -q '^diff -u' "patches/$f"
+            sha256sum "patches/$f"
+          done
+      - name: Provisional bootstrap (not authenticated)
+        shell: bash
+        run: |
+          set -euxo pipefail
+          for p in genesis keccak gpg patch toposort defsystem gpg-fix main makefile-and-vdiff; do
+            patch --batch --forward --fuzz=0 -p1 -d bootstrap < "patches/esthlos-v_$p.vpatch"
+          done
+          cd bootstrap/esthlos-v
+          mkdir -p /tmp/loom-tools
+          cat > /tmp/loom-tools/sbcl <<'EOF'
+          #!/bin/sh
+          exec /usr/bin/sbcl --eval '(require :asdf)' "$@"
+          EOF
+          chmod +x /tmp/loom-tools/sbcl
+          PATH=/tmp/loom-tools:$PATH make
+          ls -l bin
+          printf abc > /tmp/ascillian-test
+          bin/ksum /tmp/ascillian-test
+          bin/v

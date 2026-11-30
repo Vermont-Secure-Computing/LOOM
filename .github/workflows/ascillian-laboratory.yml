@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/ascillian-laboratory.yml'
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
