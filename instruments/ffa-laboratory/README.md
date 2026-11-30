@@ -83,3 +83,17 @@ Run the maximum-of-seven exercise against the compiled calculator with
 python3 "$instrument/check_max_seven.py" "$lab/ffa-build/ffacalc/bin/ffa_calc" \
   archive/AQ-0003/ch04/max-seven.tape
 ```
+
+Chapter 5 also builds `ffacalc/ffa_calc.gpr`. Run the check against
+the release calculator and the preserved exercise tape.
+
+```sh
+python3 "$instrument/check_egypt.py" "$lab/ffa-build/ffacalc/bin/ffa_calc" \
+  archive/AQ-0003/ch05/arithmetic-check.tape
+python3 "$instrument/check_bit_walks.py"
+```
+
+For the fault injection, use a separate Chapter 5 compatibility copy. Before
+the end of the multiplication routine in `libffa/fz_mul.adb`, insert
+`XY_Lo(XY_Lo'First) := XY_Lo(XY_Lo'First) xor 1;`. Build that copy and
+pass its calculator to `check_egypt.py` via `--faulty`.

@@ -1,6 +1,6 @@
 # Chapter 2 — Logical and Bitwise Operations
 
-Meret Vann · 2026-11-29 UTC · unsigned
+Meret Vann · 2026-11-30 UTC · unsigned
 
 The [December 2017 lesson](https://www.loper-os.org/?p=2026) is the captured
 `ch2.html` in the [acquisition manifest](sources.sha256). Original witnesses

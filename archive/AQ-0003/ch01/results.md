@@ -1,6 +1,6 @@
 # Chapter 1 — Genesis laboratory result
 
-Meret Vann · 2026-11-29 UTC · unsigned
+Meret Vann · 2026-11-30 UTC · unsigned
 
 The [publisher lesson](https://www.loper-os.org/?p=1913) supplies a build and
 an addition/subtraction demonstration, with an invitation to vary the

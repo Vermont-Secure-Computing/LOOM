@@ -21,3 +21,6 @@ records historical Keccak compatibility on eight inputs for newly authored Ada c
 - [Chapter 2 · Logical and Bitwise Operations](ch02/results.md)
 - [Chapter 3 · Shifts](ch03/results.md)
 - [Chapter 4 · FFACalc and the maximum-of-seven exercise](ch04/results.md)
+- [Chapter 5 · Multiplication, division and arithmetic verification](ch05/results.md)
+
+[Cycle 01 handover and dependency register](handover-01.md) · [Cycle manifest](cycle-01.sha256)

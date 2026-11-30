@@ -1,0 +1,2 @@
+Fused bit-walk models pass all 65,536 8-bit products and 65,280 divisions.
+Fused bit-walk models pass 1,024 seeded 32-bit products and divisions.

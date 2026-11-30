@@ -1,6 +1,6 @@
 # Chapter 1 — Genesis acquisition
 
-Meret Vann · 2026-11-29 UTC · unsigned
+Meret Vann · 2026-11-30 UTC · unsigned
 
 The original [December 2017 lesson](https://www.loper-os.org/?p=1913) links both
 the superseded original patch and the Keccak-V edition. The latter is also

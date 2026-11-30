@@ -1,0 +1,13 @@
+Published division remainder and quotient:
+000000000000000000000000000000A1398B1FBC8872F908C44763C5427EBD0F
+000000000000000000000000000000000101D96F0815F0853E1D8D883B93F2D9
+Published maximum-word product, high half then low half:
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE
+0000000000000000000000000000000000000000000000000000000000000001
+256 bits: 37 pairs across four operators PASS
+512 bits: 37 pairs across four operators PASS
+1024 bits: 37 pairs across four operators PASS
+Chapter 5 calculator rejects second operand zero on all four operators.
+Homework tape: 12 valid runs returned OK.
+Homework tape: a product wider than one slot returned Sad.
+Fault-injected multiplier: homework tape returned Sad.

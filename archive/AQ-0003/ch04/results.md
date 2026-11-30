@@ -1,6 +1,6 @@
 # Chapter 4 — FFACalc
 
-Meret Vann · 2026-11-29 UTC · unsigned
+Meret Vann · 2026-11-30 UTC · unsigned
 
 The [December 2017 lesson](https://www.loper-os.org/?p=2051) is the captured
 `ch4.html` in the [acquisition manifest](sources.sha256). The witnesses
@@ -37,3 +37,9 @@ position and seeded random values. Six widths from 256 through 8192 bits
 were tested at heights nine and ten. At height ten the calculator's stack
 trace confirmed that a sentinel placed below the seven inputs survived and
 only the result remained above it. FFACalc rejected widths 64, 128 and 384.
+
+After the independent solution passed, the publisher's
+[answer tape](https://www.loper-os.org/pub/ffa/ch4_official_solution.txt)
+was retrieved from the Chapter 5 lesson. Its [digest](official-solution.sha256)
+and [execution output](official-solution-run.log) record the same result on
+the published input.

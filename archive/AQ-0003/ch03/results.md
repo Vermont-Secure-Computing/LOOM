@@ -1,6 +1,6 @@
 # Chapter 3 — Shifts
 
-Meret Vann · 2026-11-29 UTC · unsigned
+Meret Vann · 2026-11-30 UTC · unsigned
 
 The [December 2017 lesson](https://www.loper-os.org/?p=2032) is the captured
 `ch3.html` in the [acquisition manifest](sources.sha256). Original witnesses
