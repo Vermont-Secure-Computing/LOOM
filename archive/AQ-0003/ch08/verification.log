@@ -1,0 +1,13 @@
+Two 256-bit reads match little-endian 64-bit words.
+First read: 1F1E1D1C1B1A191817161514131211100F0E0D0C0B0A09080706050403020100
+First read in opposite byte-order model: 18191A1B1C1D1E1F101112131415161708090A0B0C0D0E0F0001020304050607
+Synthetic fixture SHA-256: fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108
+31-byte source exited 255 with a read error and no value.
+Missing source exited 255 with an open error.
+Default device supplied 4096 bits in the demonstration.
+Generated 256-bit multiplication program (unaltered output): True
+Generated 256-bit multiplication program (altered output): False
+Generated 512-bit multiplication program (unaltered output): True
+Generated 512-bit multiplication program (altered output): False
+Generated 1024-bit multiplication program (unaltered output): True
+Generated 1024-bit multiplication program (altered output): False
