@@ -75,3 +75,11 @@ ln -s libgnat.a "$ada/adalib/libgnat-12.a"
 Run `python3 check_demos.py 2 /path/to/ch02/bin/ffa_demo` or
 `python3 check_demos.py 3 /path/to/ch03/bin/ffa_demo` from the instrument
 directory to check the Chapter 2 and 3 demonstrations.
+
+Chapter 4 builds `ffacalc/ffa_calc.gpr` in place of the demo project.
+Run the maximum-of-seven exercise against the compiled calculator with
+
+```sh
+python3 "$instrument/check_max_seven.py" "$lab/ffa-build/ffacalc/bin/ffa_calc" \
+  archive/AQ-0003/ch04/max-seven.tape
+```

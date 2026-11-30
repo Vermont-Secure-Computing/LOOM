@@ -1,0 +1,8 @@
+Published input returned 0000000000000000000000000000000000000000000000000000000000000009
+FFACalc rejects illegal widths 64, 128 and 384.
+256 bits: 75 cases at each of heights 9 and 10 PASS
+512 bits: 75 cases at each of heights 9 and 10 PASS
+1024 bits: 75 cases at each of heights 9 and 10 PASS
+2048 bits: 75 cases at each of heights 9 and 10 PASS
+4096 bits: 75 cases at each of heights 9 and 10 PASS
+8192 bits: 75 cases at each of heights 9 and 10 PASS

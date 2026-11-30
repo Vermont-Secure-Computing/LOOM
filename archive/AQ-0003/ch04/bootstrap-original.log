@@ -1,0 +1,98 @@
+gpg: keybox '/tmp/aq0003.sgXrYNW0/verified-ch04-original/keyring/pubring.kbx' created
+gpg: /tmp/aq0003.sgXrYNW0/verified-ch04-original/keyring/trustdb.gpg: trustdb created
+gpg: key B98228A001ABFFC7: public key "Stanislav Datskovskiy <stas@loper-os.org>" imported
+gpg: no gpg-agent running in this session
+gpg: Total number processed: 1
+gpg:               imported: 1
+ffa_ch1_genesis.vpatch
+VALIDSIG 17215D118B7239507FAFED98B98228A001ABFFC7 2017-12-01 1512151333 0 4 0 1 10 00 17215D118B7239507FAFED98B98228A001ABFFC7
+TRUST_UNDEFINED 0 pgp
+BADSIG B98228A001ABFFC7 Stanislav Datskovskiy <stas@loper-os.org>
+patching file ffa/ffademo/bin/README
+patching file ffa/ffademo/demo_ch1.adb
+patching file ffa/ffademo/demo_ch1.ads
+patching file ffa/ffademo/ffa_demo.adb
+patching file ffa/ffademo/ffa_demo.gpr
+patching file ffa/ffademo/ffa_io.adb
+patching file ffa/ffademo/ffa_io.ads
+patching file ffa/ffademo/obj/README
+patching file ffa/ffademo/README
+patching file ffa/libffa/ffa.gpr
+patching file ffa/libffa/fz_arith.adb
+patching file ffa/libffa/fz_arith.ads
+patching file ffa/libffa/fz_type.ads
+patching file ffa/libffa/iron.ads
+patching file ffa/libffa/lib/README
+patching file ffa/libffa/obj/README
+patching file ffa/libffa/README
+patching file ffa/libffa/restrict.adc
+patching file ffa/libffa/word_ops.adb
+patching file ffa/libffa/word_ops.ads
+patching file ffa/libffa/words.ads
+patching file ffa/libffa/w_shifts.ads
+patching file ffa/README
+Verified 23 preimages and 23 postimages
+ffa_ch2_logicals.vpatch
+VALIDSIG 17215D118B7239507FAFED98B98228A001ABFFC7 2017-12-08 1512754345 0 4 0 1 10 00 17215D118B7239507FAFED98B98228A001ABFFC7
+TRUST_UNDEFINED 0 pgp
+BADSIG B98228A001ABFFC7 Stanislav Datskovskiy <stas@loper-os.org>
+patching file ffa/ffademo/demo_ch1.adb
+patching file ffa/ffademo/demo_ch2.adb
+patching file ffa/ffademo/demo_ch2.ads
+patching file ffa/ffademo/ffa_demo.adb
+patching file ffa/libffa/fz_basic.adb
+patching file ffa/libffa/fz_basic.ads
+patching file ffa/libffa/fz_bitop.adb
+patching file ffa/libffa/fz_bitop.ads
+patching file ffa/libffa/fz_cmp.adb
+patching file ffa/libffa/fz_cmp.ads
+patching file ffa/libffa/fz_pred.adb
+patching file ffa/libffa/fz_pred.ads
+patching file ffa/libffa/word_ops.adb
+patching file ffa/libffa/word_ops.ads
+patching file ffa/libffa/w_pred.adb
+patching file ffa/libffa/w_pred.ads
+patching file ffa/README
+Verified 17 preimages and 17 postimages
+ffa_ch3_shifts.vpatch
+VALIDSIG 17215D118B7239507FAFED98B98228A001ABFFC7 2017-12-15 1513357971 0 4 0 1 10 00 17215D118B7239507FAFED98B98228A001ABFFC7
+TRUST_UNDEFINED 0 pgp
+BADSIG B98228A001ABFFC7 Stanislav Datskovskiy <stas@loper-os.org>
+patching file ffa/ffademo/demo_ch2.adb
+patching file ffa/ffademo/demo_ch3.adb
+patching file ffa/ffademo/demo_ch3.ads
+patching file ffa/ffademo/ffa_demo.adb
+patching file ffa/libffa/fz_basic.adb
+patching file ffa/libffa/fz_basic.ads
+patching file ffa/libffa/fz_bitop.adb
+patching file ffa/libffa/fz_bitop.ads
+patching file ffa/libffa/fz_cmp.adb
+patching file ffa/libffa/fz_cmp.ads
+patching file ffa/libffa/fz_pred.adb
+patching file ffa/libffa/fz_pred.ads
+patching file ffa/libffa/fz_shift.adb
+patching file ffa/libffa/fz_shift.ads
+Verified 14 preimages and 14 postimages
+ffa_ch4_ffacalc.vpatch
+VALIDSIG 17215D118B7239507FAFED98B98228A001ABFFC7 2017-12-24 1514080321 0 4 0 1 10 00 17215D118B7239507FAFED98B98228A001ABFFC7
+TRUST_UNDEFINED 0 pgp
+BADSIG B98228A001ABFFC7 Stanislav Datskovskiy <stas@loper-os.org>
+patching file ffa/ffacalc/bin/README
+patching file ffa/ffacalc/cmdline.adb
+patching file ffa/ffacalc/cmdline.ads
+patching file ffa/ffacalc/ffa_calc.adb
+patching file ffa/ffacalc/ffa_calc.gpr
+patching file ffa/ffacalc/ffa_io.adb
+patching file ffa/ffacalc/ffa_io.ads
+patching file ffa/ffacalc/obj/README
+patching file ffa/ffacalc/os.adb
+patching file ffa/ffacalc/os.ads
+patching file ffa/ffacalc/README
+patching file ffa/libffa/fz_basic.adb
+patching file ffa/libffa/fz_basic.ads
+patching file ffa/libffa/fz_lim.adb
+patching file ffa/libffa/fz_lim.ads
+patching file ffa/libffa/fz_pred.adb
+patching file ffa/libffa/fz_pred.ads
+patching file ffa/libffa/words.ads
+Verified 18 preimages and 18 postimages
