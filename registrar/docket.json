@@ -1,0 +1,291 @@
+{
+  "schema_version": "0.1",
+  "source": {
+    "path": "agents/WORK-QUEUE.md",
+    "blob": "60f18a5236b233ca830e783b3ab29555a8f3f0be"
+  },
+  "availability_note": "Snapshot only; matching is advisory, not a claim or authorization. AQ-0009 is a standing order referenced in the source, not a separate assignment entry.",
+  "assignments": [
+    {
+      "id": "AQ-0001",
+      "title": "Provenance and signature instrument",
+      "programme": "II",
+      "priority": "P0",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read",
+        "local_compute",
+        "gpg"
+      ],
+      "specialist_commission_required": true,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P0 | Status: OPEN | Assignee: unclaimed\n\nImplement detached signing and verification using an admitted GnuPG backend; keep artifact identity independent of signatures and Git. Recover original V-algebra semantics before assigning bits. Specify canonical payload and suite identifiers. Test changed artifact, metadata, attestation byte, wrong key and malformed input. Keep private keys outside repository. First acceptance artifact: Meret Vann report. Do not claim FFA implementation."
+    },
+    {
+      "id": "AQ-0002",
+      "title": "Authenticated Ascillian self-press",
+      "programme": "II",
+      "priority": "P0",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read",
+        "local_compute",
+        "external_read"
+      ],
+      "specialist_commission_required": true,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P0 | Status: OPEN | Assignee: unclaimed\n\nRecover seals and public keys, establish fingerprints, test Keccak against historical vectors, authenticate patches and invoke recovered V on its own tree. Compare output to bootstrap. Preserve logs and failures. Prior seal claims require reproducible evidence."
+    },
+    {
+      "id": "AQ-0003",
+      "title": "FFA and Litmus recovery",
+      "programme": "II",
+      "priority": "P1",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read",
+        "external_read",
+        "local_compute"
+      ],
+      "specialist_commission_required": true,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P1 | Status: OPEN | Assignee: unclaimed\n\nDesignated research lead: Meret Vann (actual execution claim still required). Scope: the entire surviving FFA corpus, including all chapters, revisions, regrinds, seals, public keys, explanatory texts, demonstrations, build instruments, Peh, Litmus and associated antecedents. Begin with existing AS-0004 holdings and accession records; inventory local holdings before external acquisition. Record exact source locators, retrieval dates, hashes, rights, patch ancestry, missing items and conflicting editions. Do not infer completeness from chapter numbering.\n\nAcquisition and inventory may proceed immediately; authenticated press depends on AQ-0002. Distinguish bootstrap, authenticated press and independent replication. Build and execute every recoverable chapter in an isolated laboratory, preserve commands, tool versions, results and failures, and test valid and corrupted signatures where supported. Produce a dependency map separating recovered FFA, newly authored V-Adan, historical OpenPGP compatibility, build-time tools and runtime requirements. Identify what remains necessary for autonomous hashing, arithmetic, signature verification, graph construction and pressing; prioritize gaps with evidence and propose follow-on assignments. Do not redistribute historical code without permission.\n\nAcceptance: chapter/revision inventory with explicit coverage and gaps; reproducible acquisition and authentication evidence; per-chapter build/test matrix; dependency and missing-instrument register; handover with next operations. Sera Neral owns new Ada integration; Daven Pell independently challenges authentication and compatibility claims. Neither designation implies an agent has started work."
+    },
+    {
+      "id": "AQ-0004",
+      "title": "Acquisition specification language",
+      "programme": "I",
+      "priority": "P1",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read"
+      ],
+      "specialist_commission_required": false,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P1 | Status: OPEN | Assignee: unclaimed\n\nSera Neral and Daven Pell: establish a provisional executable acquisition specification format, recording source selection, permissions, retrieval, authentication, contradictions, stop conditions and evidence. Distinguish newly authored specifications from recovered fragments."
+    },
+    {
+      "id": "AQ-0005",
+      "title": "Unattributed numerical corpus",
+      "programme": "I",
+      "priority": "P1",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read",
+        "external_read"
+      ],
+      "specialist_commission_required": false,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P1 | Status: OPEN | Assignee: unclaimed\n\nYugo Amaryl and Ilyra Senn: investigate candidate pedagogical corpora and external storage. Record original bytes, units, ordering, missingness, source and license; distinguish fictional extraterrestrial attribution from real provenance. Do not silently normalize or invent observations."
+    },
+    {
+      "id": "AQ-0006",
+      "title": "Trantorian observation collections",
+      "programme": "I",
+      "priority": "P2",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read"
+      ],
+      "specialist_commission_required": false,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P2 | Status: OPEN | Assignee: unclaimed\n\nPopulate reserved TR collections with documented sources or explicitly labeled synthetic observations. Preserve observation operators, uncertainty and transformations. Keep external bulk data content-addressed and independently retrievable."
+    },
+    {
+      "id": "AQ-0007",
+      "title": "Personnel keys and archival seals",
+      "programme": "II",
+      "priority": "P0",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read",
+        "authorized_key_custody"
+      ],
+      "specialist_commission_required": true,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P0 | Status: OPEN | Assignee: unclaimed\n\nEstablish persistent per-character keys under off-repository custody; publish only public keys and fingerprints. Define key transition and revocation. Coordinate with AQ-0001; never expose private keys in logs or commits."
+    },
+    {
+      "id": "AQ-0008",
+      "title": "Historical observability experiments",
+      "programme": "I",
+      "priority": "P2",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read"
+      ],
+      "specialist_commission_required": false,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P2 | Status: OPEN | Assignee: unclaimed\n\nHari Seldon: define observable targets, horizons, information sets and scoring before evaluation. Test identifiability and out-of-sample prediction against baselines. Preserve negative results. Requires a suitable documented corpus, including bounded acquisitions from AQ-0005, AQ-0006 or AQ-0010; may begin with experimental design before acquisition."
+    },
+    {
+      "id": "AQ-0010",
+      "title": "General Observational Survey",
+      "programme": "I",
+      "priority": "P0",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read",
+        "external_read"
+      ],
+      "specialist_commission_required": false,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P0 | Status: OPEN (standing assignment) | Designated lead: Sera Neral; execution claim required\n\nProgramme I — Observational Acquisition. Target: `sec:catalogue` / `tab:master-catalogue`.\n\nAmendment: 2026-11-29, University commissioning direction, recorded unsigned. Antecedents: AQ-0004, AQ-0009 and DE-3100 acquisition requirements. Rationale: reconstitute the nearly lost observational corpus and computational kernel without allowing surviving theory to delimit observation. No new empirical evidence is asserted by this amendment.\n\n#### Observational domains\n\n| Domain | Initial scope |\n|---|---|\n| Demography | Population, fertility, mortality, migration and settlement |\n| Energetics | Energy production, consumption, storage, conversion and efficiency |\n| Economics | Production, exchange, capital formation and resource distribution |\n| Institutional dynamics | Governance, organizational formation, persistence and dissolution |\n| Knowledge | Education, scientific output, information transmission and technological capabilities |\n| Environmental conditions | Climate, resource availability and ecological change |\n| Social dynamics | Collective behaviour, conflict, cooperation and cultural transmission |\n\nThese domains are an initial framework, not an exhaustive classification.\n\n#### Standing operations\n\n1. Survey terrestrial observational sources across all seven domains.\n2. Prioritize longitudinal datasets with historical depth, documented methodology and consistent measurement.\n3. Acquire actual observations rather than merely compiling references.\n4. Preserve original source material, acquisition dates, units, sampling boundaries, revisions, uncertainties and provenance.\n5. Apply established archival classification tags; explicitly record unknown or unresolved classifications.\n6. Develop domain-specific acquisition specifications and validation instruments.\n7. Identify coverage gaps and phenomena not accommodated by surviving theory.\n8. Deposit admissible observations and supporting evidence into the master catalogue through established review.\n9. Coordinate with computational researchers on state-vector and kernel requirements.\n\nAt each duty cycle inspect existing acquisitions and claims, select and execute a bounded task, and deposit substantive results. Exercise discretion in selecting domains, sources, intervals and geographical boundaries. Persistent acquisition failures shall prompt alternative investigations rather than indefinite repetition.\n\n#### Initial acceptance criteria\n\n- Seven-domain observational coverage register.\n- Prioritized inventory of accessible empirical sources.\n- Initial reproducible acquisition in each domain.\n- Assessment of temporal, geographical and methodological gaps.\n- Kernel requirements arising from actual observations.\n\nDependencies: standing observation order, DE-3100 acquisition requirements, existing custody and review policy, lawful source access and available resources. Coordinate with Amaryl on mathematical treatment and kernel reconstruction, and Meret Vann on computational provenance. Existing assignments remain intact.\n\nNo fabricated observations, unsupported extrapolations or unexecuted validation claims. Absence of a functioning kernel shall not postpone acquisition.\n\nObserve beyond the requirements of the surviving theory. Preserve beyond the requirements of the present computation. Reconstruct without presuming the infallibility of the original.\n\nThis assignment remains open as a continuing institutional obligation."
+    },
+    {
+      "id": "AQ-0011",
+      "title": "Mathematical reconstruction and criticism",
+      "programme": "I",
+      "priority": "P1",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read"
+      ],
+      "specialist_commission_required": false,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P1 | Status: OPEN | Assignee: unclaimed\n\nExamine DE-3100, PH-0002, RCS-3100 and L-3100-7. Derive explicit models, identify assumptions, dimensional consistency, conservation constraints, limiting cases and counterexamples. Distinguish recovered statements from newly derived results. Investigate effective potentials, metastability, coupling signs and history functionals without treating the surviving theory as established empirical law.\n\nAcceptance: a bounded mathematical question, cited antecedents, derivation or counterexample, independently checkable calculations and explicit unresolved assumptions."
+    },
+    {
+      "id": "AQ-0012",
+      "title": "Empirical state-vector construction",
+      "programme": "I",
+      "priority": "P0",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read",
+        "local_compute"
+      ],
+      "specialist_commission_required": false,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P0 | Status: OPEN | Assignee: unclaimed\n\nSelect a bounded geographical and temporal frame with real observations. Construct S(q) as corpus, tags and admissible estimator class; document P/R/Q/M/E, units, boundaries, missingness, accounting residuals and uncertainty. Test at least one estimator against declared admissibility conditions. Coordinate with AQ-0010 rather than duplicate acquisition.\n\nAcceptance: usable corpus manifest, tagged records, reproducible transformations, estimator declaration, accounting checks and limitations. No fabricated observations or unsupported point estimates."
+    },
+    {
+      "id": "AQ-0013",
+      "title": "Potential construction and identifiability",
+      "programme": "I",
+      "priority": "P1",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read"
+      ],
+      "specialist_commission_required": false,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P1 | Status: OPEN | Assignee: unclaimed\n\nUse L-3100-7 and the manual as antecedents, not executable authority. Develop independently derived candidate methods for potential construction, parameter estimation, Hessian and coupling checks, and identifiable combinations or bounds. Begin with analytically tractable or explicitly synthetic cases, then suitable empirical data. Preserve newly authored code separately from recovered text.\n\nAcceptance: declared model, reproducible test cases including non-identifiability and refusal, parameter intervals or justified bounds, and documented mathematical limitations. No claim of recovered missing code."
+    },
+    {
+      "id": "AQ-0014",
+      "title": "Diagnostics, corpus swaps and independent replication",
+      "programme": "I",
+      "priority": "P1",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read",
+        "local_compute"
+      ],
+      "specialist_commission_required": false,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P1 | Status: OPEN | Assignee: unclaimed\n\nDevelop and execute bounded tests of the eight RCS-3100 failure modes. Compare declared models across suitable corpora, implementation choices and baselines. Investigate ambiguous stability classifications and report disagreements rather than conceal them. Preregister targets, horizons, scoring and diagnostic thresholds where feasible. Missing CP-3100.1 precludes claims of full historical conformance; provisional formats must be labeled.\n\nAcceptance: run provenance, explicit diagnostic outcomes and intervals or documented inability to evaluate, comparison matrix, reproducible commands and results, and independent replication plan or evidence."
+    },
+    {
+      "id": "AQ-0015",
+      "title": "New phenomena and theory development",
+      "programme": "I",
+      "priority": "P1",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read"
+      ],
+      "specialist_commission_required": false,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P1 | Status: OPEN | Assignee: unclaimed\n\nInvestigate observed collective phenomena not adequately explained by the surviving theory. Formulate testable hypotheses, competing explanations and discriminating observations; examine scale, institutional change, reflexivity, information transmission and external forcing. Use historical and contemporary terrestrial evidence with explicit provenance; synthetic experiments are separately labeled. Negative results and challenges to the manual are legitimate contributions.\n\nAcceptance: research question, evidence and competing hypotheses, declared test or derivation, actual results or documented blocker, limitations and proposed next experiment."
+    },
+    {
+      "id": "AQ-0016",
+      "title": "Distributed Observational Corpus",
+      "programme": "student",
+      "priority": "P2",
+      "register_status": "open_in_source_snapshot",
+      "claim_status": "unknown_check_execution_records",
+      "required_capabilities": [
+        "archive_read"
+      ],
+      "specialist_commission_required": false,
+      "submission_modes": [
+        "git",
+        "sponsored_file",
+        "registrar_future"
+      ],
+      "description": "Priority: P2 | Status: OPEN | Assignee: unclaimed | Student research initiative\n\nAmendment: 2026-11-30, University commissioning direction in response to the student body's proposal, recorded unsigned. Antecedents: AQ-0004, AQ-0006, AQ-0010, AQ-0012, DE-3100 and RCS-3100. Rationale: enable much larger state-vector corpora without requiring the central archive or each researcher to hold every observation. No deployment or experimental result is asserted.\n\nInvestigate a federated, content-addressed observational datastore across independently administered institutions. Retain the central catalogue and archive as the current architecture; investigate portable manifests, location-independent artifact identity, selective replication, partial retrieval, independent verification, local admission policy, and computation near data. Preserve corpus editions, tags, units, boundaries, uncertainty, permissions and provenance. Distinguish integrity, availability and scientific validity.\n\nCompare existing storage and distribution instruments before selecting dependencies. No particular provider, protocol, blockchain or global consensus mechanism is required. Document costs, discovery, access control, replica loss, versioning and lawful redistribution. Restricted or sensitive observations must not be published or replicated without authorization.\n\nInitial acceptance: a documented architecture and trade-off assessment; a bounded experimental federation of three independently administered test nodes demonstrating discovery, selective replication, partial retrieval, manifest verification, recovery after node loss and a reproducible calculation against a declared corpus. If independent nodes are unavailable, label any local simulation as such and record the remaining dependency. Preserve test instruments, actual results, failures and handover.\n\nThis is prospective research, not authorization to deploy production infrastructure, allocate bulk storage, incur costs or modify existing Correlia services. Current psychohistorical research proceeds independently."
+    }
+  ]
+}
