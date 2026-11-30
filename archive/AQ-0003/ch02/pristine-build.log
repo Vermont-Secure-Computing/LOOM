@@ -1,0 +1,13 @@
+Compile
+   [Ada]          ffa_demo.adb
+   [Ada]          iron.ads
+   [Ada]          fz_type.ads
+   [Ada]          fz_bitop.adb
+fz_bitop.adb:10:04: error: pragma "Inline_Always" must appear on initial declaration of subprogram "Fz_And" defined at fz_bitop.ads:10
+fz_bitop.adb:18:04: error: pragma "Inline_Always" must appear on initial declaration of subprogram "Fz_And_W" defined at fz_bitop.ads:14
+fz_bitop.adb:28:04: error: pragma "Inline_Always" must appear on initial declaration of subprogram "Fz_Or" defined at fz_bitop.ads:17
+fz_bitop.adb:36:04: error: pragma "Inline_Always" must appear on initial declaration of subprogram "Fz_Or_W" defined at fz_bitop.ads:21
+fz_bitop.adb:46:04: error: pragma "Inline_Always" must appear on initial declaration of subprogram "Fz_Xor" defined at fz_bitop.ads:24
+fz_bitop.adb:54:04: error: pragma "Inline_Always" must appear on initial declaration of subprogram "Fz_Xor_W" defined at fz_bitop.ads:28
+fz_bitop.adb:65:04: error: pragma "Inline_Always" must appear on initial declaration of subprogram "Fz_Neg" defined at fz_bitop.ads:31
+gprbuild: *** compilation phase failed

@@ -18,3 +18,5 @@ records historical Keccak compatibility on eight inputs for newly authored Ada c
 ## Curriculum
 
 - Chapter 1 · [Acquisition](ch01/acquisition.md) · [Results and exercises](ch01/results.md)
+- [Chapter 2 · Logical and Bitwise Operations](ch02/results.md)
+- [Chapter 3 · Shifts](ch03/results.md)

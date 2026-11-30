@@ -1,0 +1,4 @@
+Word predicates: 6 values PASS
+FZ basics: 8 values PASS
+FZ bit operations and comparisons: 12 values PASS
+Word zero exercise: exhaustive 16-bit borrow identity PASS

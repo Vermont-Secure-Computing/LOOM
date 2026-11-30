@@ -71,3 +71,7 @@ EOF_WRAPPER
 chmod +x "$tool/bin/x86_64-linux-gnu-gcc-12"
 ln -s libgnat.a "$ada/adalib/libgnat-12.a"
 ```
+
+Run `python3 check_demos.py 2 /path/to/ch02/bin/ffa_demo` or
+`python3 check_demos.py 3 /path/to/ch03/bin/ffa_demo` from the instrument
+directory to check the Chapter 2 and 3 demonstrations.
