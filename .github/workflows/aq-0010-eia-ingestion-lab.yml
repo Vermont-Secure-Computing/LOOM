@@ -1,0 +1,132 @@
+name: AQ-0010 Correlia ingestion laboratory
+
+on:
+  push:
+    branches: [research/aq-0010-eia-net-generation]
+    paths:
+      - .github/workflows/aq-0010-eia-ingestion-lab.yml
+
+permissions: {}
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    services:
+      db:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: correlia_lab
+          POSTGRES_PASSWORD: aq0010-disposable-admin
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d correlia_lab"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: lukassaul/correlia
+          ref: 9317ebd17f53f38c7eb8cceef52487077af1b499
+          path: correlia-lab-source
+          persist-credentials: false
+      - name: Exercise provisioning, dry run, commit, rerun, and conflict rejection
+        env:
+          LAB_DB: ${{ job.services.db.id }}
+          LAB_PORT: ${{ job.services.db.ports[5432] }}
+        run: |
+          set -euo pipefail
+          entry=trantor/infrastructure/US-EIA-NETGEN-001
+          admin() { docker exec -i "$LAB_DB" psql -X -v ON_ERROR_STOP=1 -U postgres -d correlia_lab "$@"; }
+          for migration in correlia-lab-source/migrations/*.sql; do admin < "$migration"; done
+          admin <<'SQL'
+          INSERT INTO analysis.places (canonical_name, geo_level, iso_alpha3)
+          VALUES ('United States', 'country', 'USA');
+          INSERT INTO analysis.places (canonical_name, geo_level, parent_place_id, iso_3166_2)
+          SELECT n, 'admin1', p.place_id, c FROM analysis.places AS p
+          CROSS JOIN (VALUES ('Maine', 'US.ME'), ('New Hampshire', 'US-NH'), ('Vermont', 'US.VT')) AS x(n,c)
+          WHERE p.iso_alpha3 = 'USA';
+          SQL
+          admin < "$entry/provision-eia.sql"
+          admin -c "ALTER ROLE correlia_eia_2025 PASSWORD 'aq0010-disposable-uploader'"
+          python3 -m venv "$RUNNER_TEMP/eia-venv"
+          py="$RUNNER_TEMP/eia-venv/bin/python"
+          "$py" -m pip install --disable-pip-version-check 'psycopg[binary]==3.2.10'
+          export CORRELIA_DSN="host=127.0.0.1 port=$LAB_PORT dbname=correlia_lab user=correlia_eia_2025 password=aq0010-disposable-uploader"
+          ingest() { "$py" "$entry/ingest-eia.py" --correlia correlia-lab-source "$@"; }
+          run_check() {
+            local expected="$1" actual
+            shift
+            actual="$(ingest "$@")"
+            printf '%s\n' "$actual"
+            "$py" -c 'import json,sys; row=json.loads(sys.argv[1]); expected=json.loads(sys.argv[2]); assert all(row[k]==v for k,v in expected.items())' "$actual" "$expected"
+          }
+          run_check '{"would_insert":30,"inserted":0,"already_present":0}'
+          test "$(admin -Atc 'SELECT count(*) FROM analysis.observations')" = 0
+          run_check '{"inserted":30,"independently_retrieved":30,"committed":true}' --apply
+          run_check '{"independently_retrieved":30}' --verify
+          run_check '{"inserted":0,"independently_retrieved":30,"committed":true}' --apply
+          admin -c 'DELETE FROM analysis.observations WHERE observation_id=(SELECT min(observation_id) FROM analysis.observations)'
+          admin -c 'UPDATE analysis.observations SET value=value+1 WHERE observation_id=(SELECT min(observation_id) FROM analysis.observations)'
+          if ingest --apply > "$RUNNER_TEMP/conflict.txt" 2>&1; then
+            echo 'Conflicting existing value was accepted' >&2
+            exit 1
+          fi
+          grep -F 'Existing records differ from the candidate' "$RUNNER_TEMP/conflict.txt"
+          test "$(admin -Atc 'SELECT count(*) FROM analysis.observations')" = 29
+          echo 'Conflict refused and no partial rows committed'
+          "$py" - <<'PY'
+          import os
+          import psycopg
+          with psycopg.connect(os.environ["CORRELIA_DSN"]) as conn:
+              with conn.cursor() as cursor:
+                  cursor.execute("SELECT rolsuper, rolcreaterole, rolbypassrls FROM pg_roles WHERE rolname=current_user")
+                  assert cursor.fetchone() == (False, False, False)
+                  cursor.execute("""
+                      SELECT has_table_privilege(current_user, 'analysis.observations', 'UPDATE'),
+                             has_table_privilege(current_user, 'analysis.observations', 'DELETE'),
+                             has_table_privilege(current_user, 'analysis.sources', 'INSERT'),
+                             has_table_privilege(current_user, 'analysis.indicators', 'INSERT')
+                      """)
+                  assert cursor.fetchone() == (False, False, False, False)
+          print("Uploader role cannot update, delete, or register metadata")
+          PY
+
+  preserve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: research/aq-0010-eia-net-generation
+      - name: Preserve the digest-verified workbook on the research branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          raw_sha=678535c21b30c98bb1dc27632ec12db1beb3687f3bb524e4c8850f7d89fe71a1
+          raw_sha512=d127c78f62e46ae53e8e5c66a40f9d58817f8435f3521d98d2608716593cac84ef1cca7044660f9191d8b3b088aaae5fb3b532ff381798ddc9bfcd3beda9fed2
+          evidence="$RUNNER_TEMP/eia-retained"
+          gh run download 46340833717 --repo Vermont-Secure-Computing/LOOM --name AQ-0010-EIA-raw-and-evidence --dir "$evidence"
+          original="$evidence/$raw_sha.xlsx"
+          printf '%s  %s\n' "$raw_sha" "$original" | sha256sum -c
+          printf '%s  %s\n' "$raw_sha512" "$original" | sha512sum -c
+          destination="trantor/infrastructure/US-EIA-NETGEN-001/raw/$raw_sha.xlsx"
+          if test -e "$destination"; then
+            cmp "$original" "$destination"
+            exit 0
+          fi
+          install -D -m 0644 "$original" "$destination"
+          git add -- "$destination"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'AQ-0010: retain digest-verified EIA source workbook'
+          git push origin HEAD:refs/heads/research/aq-0010-eia-net-generation
+          git rev-parse HEAD
+          git hash-object "$destination"
