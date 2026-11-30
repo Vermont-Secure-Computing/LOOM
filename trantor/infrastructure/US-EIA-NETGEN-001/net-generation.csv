@@ -1,0 +1,31 @@
+state_code,state_name,calendar_year,net_generation_mwh,source_flag,source_sheet,source_row
+ME,Maine,2016,11514427,,Net_Generation_1990-2025 Final,46162
+ME,Maine,2017,11264280,,Net_Generation_1990-2025 Final,48248
+ME,Maine,2018,11280700,,Net_Generation_1990-2025 Final,50348
+ME,Maine,2019,10490562,,Net_Generation_1990-2025 Final,52467
+ME,Maine,2020,10001870,,Net_Generation_1990-2025 Final,54588
+ME,Maine,2021,10908150,,Net_Generation_1990-2025 Final,56717
+ME,Maine,2022,12763920,,Net_Generation_1990-2025 Final,58850
+ME,Maine,2023,12512181,,Net_Generation_1990-2025 Final,60982
+ME,Maine,2024,14655178,,Net_Generation_1990-2025 Final,63115
+ME,Maine,2025,14843055,,Net_Generation_1990-2025 Final,65252
+NH,New Hampshire,2016,19282493,,Net_Generation_1990-2025 Final,46527
+NH,New Hampshire,2017,17446841,,Net_Generation_1990-2025 Final,48616
+NH,New Hampshire,2018,17087156,,Net_Generation_1990-2025 Final,50720
+NH,New Hampshire,2019,18026595,,Net_Generation_1990-2025 Final,52836
+NH,New Hampshire,2020,16350578,,Net_Generation_1990-2025 Final,54958
+NH,New Hampshire,2021,17193254,,Net_Generation_1990-2025 Final,57087
+NH,New Hampshire,2022,18764393,,Net_Generation_1990-2025 Final,59216
+NH,New Hampshire,2023,16824999,,Net_Generation_1990-2025 Final,61350
+NH,New Hampshire,2024,16942479,,Net_Generation_1990-2025 Final,63486
+NH,New Hampshire,2025,19112246,,Net_Generation_1990-2025 Final,65624
+VT,Vermont,2016,1911207,,Net_Generation_1990-2025 Final,47253
+VT,Vermont,2017,2141388,,Net_Generation_1990-2025 Final,49349
+VT,Vermont,2018,2178915,,Net_Generation_1990-2025 Final,51457
+VT,Vermont,2019,2289798,,Net_Generation_1990-2025 Final,53581
+VT,Vermont,2020,2156407,,Net_Generation_1990-2025 Final,55708
+VT,Vermont,2021,2107703,,Net_Generation_1990-2025 Final,57839
+VT,Vermont,2022,2183829,,Net_Generation_1990-2025 Final,59972
+VT,Vermont,2023,2480199,,Net_Generation_1990-2025 Final,62109
+VT,Vermont,2024,2258891,,Net_Generation_1990-2025 Final,64241
+VT,Vermont,2025,2033030,,Net_Generation_1990-2025 Final,66384
