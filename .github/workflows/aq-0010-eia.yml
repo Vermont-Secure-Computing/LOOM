@@ -1,0 +1,35 @@
+name: AQ-0010 EIA acquisition
+
+on:
+  push:
+    branches: [research/aq-0010-eia-net-generation]
+    paths:
+      - .github/workflows/aq-0010-eia.yml
+      - trantor/infrastructure/US-EIA-NETGEN-001/acquire.py
+
+permissions:
+  contents: read
+
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Retrieve workbook and validate candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/aq0010-venv"
+          "$RUNNER_TEMP/aq0010-venv/bin/python" -m pip install --disable-pip-version-check 'xlrd==2.0.2'
+          "$RUNNER_TEMP/aq0010-venv/bin/python" trantor/infrastructure/US-EIA-NETGEN-001/acquire.py acquire "$RUNNER_TEMP/aq0010-evidence"
+      - name: Preserve original workbook and acquisition evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AQ-0010-EIA-raw-and-evidence
+          path: ${{ runner.temp }}/aq0010-evidence/
+          if-no-files-found: error
+          retention-days: 90
