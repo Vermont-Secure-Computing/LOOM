@@ -11,3 +11,5 @@ Acquisition, inspection, seal verification, bootstrap, press and mathematical as
 The first candidate operational attestation is the historical V self-press under AS-0004. No successful press or attestation is asserted here. Earlier seal-verification claims in authentication-01.md require reproducible execution evidence before admission as verified results.
 
 Private signing keys shall remain outside this repository. No attestation byte or signature has been issued by this memorandum.
+
+See [AQ-0001 experimental detached signatures](detached-signatures.md) for the GnuPG trial format and reproduction commands.
