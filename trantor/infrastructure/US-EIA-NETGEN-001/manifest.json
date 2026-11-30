@@ -31,8 +31,7 @@
   "open_provenance": [
     "Selected cell-level shares of measured, estimated and imputed generation are unknown.",
     "The workbook URL is mutable; the digest identifies only the bytes captured at retrieval.",
-    "Historical revisions across release vintages and any row-level uncertainty intervals were not established.",
-    "The immutable workbook is held in an expiring run artifact. Long-term storage remains unresolved."
+    "Historical revisions across release vintages and any row-level uncertainty intervals were not established."
   ],
   "publisher": "U.S. Energy Information Administration",
   "raw": {
@@ -105,6 +104,17 @@
     "archive_bytes": 2431633,
     "archive_expires_at_utc": "2027-02-28T02:25:56Z",
     "runner_output_bytes": 2687762,
-    "retained_budget_bytes": 10485760
+    "retained_budget_bytes": 10485760,
+    "durable_copy": {
+      "repository": "Vermont-Secure-Computing/LOOM",
+      "commit": "da751ff72b9e4131487be1554f15bce0b2c284a0",
+      "git_blob": "60d2c94029a2a83fc48660ae791f802a2f5ce102",
+      "path": "trantor/infrastructure/US-EIA-NETGEN-001/raw/678535c21b30c98bb1dc27632ec12db1beb3687f3bb524e4c8850f7d89fe71a1.xlsx",
+      "verification_run": "https://github.com/Vermont-Secure-Computing/LOOM/actions/runs/46342535103",
+      "verified": [
+        "SHA-256",
+        "SHA-512"
+      ]
+    }
   }
 }
