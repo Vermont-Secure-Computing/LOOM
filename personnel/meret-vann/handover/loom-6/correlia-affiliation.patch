@@ -1,0 +1,43 @@
+From 4ec30b772890e4fa49609b4eabf239a0f3990a41 Mon Sep 17 00:00:00 2001
+From: Meret Vann <meret.vann@streeling.academy>
+Date: Mon, 30 Nov 2026 12:25:20 -0500
+Subject: [PATCH] Recognize the Streeling University reconstruction affiliation
+
+---
+ frontend/about.html | 8 ++++++++
+ frontend/index.html | 2 ++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/frontend/about.html b/frontend/about.html
+index 58ee4b2..39909ec 100644
+--- a/frontend/about.html
++++ b/frontend/about.html
+@@ -93,4 +93,12 @@
+   </p>
+
++  <h2>Streeling University affiliation</h2>
++  <p>
++    Correlia is an independent geographic correlation service affiliated
++    with the <a href="https://streeling.academy/">Streeling University</a>
++    reconstruction. Streeling University is fictional, and the affiliation
++    conveys no academic accreditation.
++  </p>
++
+   <h2>Why it exists</h2>
+   <p>
+diff --git a/frontend/index.html b/frontend/index.html
+index 394a52a..7ec0386 100644
+--- a/frontend/index.html
++++ b/frontend/index.html
+@@ -178,4 +178,5 @@
+     }
+     footer a { color: var(--accent); }
++    footer p { margin: 0.5rem 0 0; }
+     .hint {
+       color: var(--muted);
+@@ -302,4 +303,5 @@
+     <a href="/about.html">About</a> ·
+     <a href="https://github.com/lukassaul/correlia">Source on GitHub</a>.
++    <p>Affiliated with the fictional <a href="https://streeling.academy/">Streeling University</a> reconstruction.</p>
+   </footer>
+
