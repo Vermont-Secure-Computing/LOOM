@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/aq0010-venv"
-          "$RUNNER_TEMP/aq0010-venv/bin/python" -m pip install --disable-pip-version-check 'xlrd==2.0.2'
+          "$RUNNER_TEMP/aq0010-venv/bin/python" -m pip install --disable-pip-version-check 'openpyxl==3.1.5' 'et-xmlfile==2.0.0'
           "$RUNNER_TEMP/aq0010-venv/bin/python" trantor/infrastructure/US-EIA-NETGEN-001/acquire.py acquire "$RUNNER_TEMP/aq0010-evidence"
       - name: Preserve original workbook and acquisition evidence
         if: always()

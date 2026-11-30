@@ -16,7 +16,7 @@ from urllib.request import Request, urlopen
 STATES = {"ME": "Maine", "NH": "New Hampshire", "VT": "Vermont"}
 YEARS = range(2016, 2026)
 KEYS = {(state, year) for state in STATES for year in YEARS}
-URL = "https://www.eia.gov/electricity/data/state/annual_generation_state.xls"
+URL = "https://www.eia.gov/electricity/data/state/annual_generation_state.xlsx"
 RELEASE = "https://www.eia.gov/electricity/data/state/"
 RIGHTS = "https://www.eia.gov/about/copyrights_reuse.php"
 METHODS = "https://www.eia.gov/electricity/annual/pdf/tech_notes.pdf"
@@ -55,30 +55,32 @@ def header_columns(row):
 
 
 def extract(raw):
-    import xlrd
+    import openpyxl
 
-    if not raw.startswith(bytes.fromhex("D0CF11E0A1B11AE1")):
-        raise ValueError("Source is not an OLE Excel workbook")
-    workbook = xlrd.open_workbook(file_contents=raw, on_demand=True)
+    if not raw.startswith(b"PK\x03\x04"):
+        raise ValueError("Source is not an XLSX workbook")
+    workbook = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
     results = {}
     recognized_sheets = []
     try:
-        for sheet in workbook.sheets():
-            columns = next(
-                ((i, cols) for i in range(min(30, sheet.nrows))
-                 if (cols := header_columns(sheet.row_values(i))) is not None),
-                None,
-            )
-            if columns is None:
+        for sheet in workbook:
+            if not re.search(r"\bfinal\b", sheet.title, re.IGNORECASE):
                 continue
-            header_index, fields = columns
+            rows = enumerate(sheet.iter_rows(values_only=True), start=1)
+            for header_index, header in rows:
+                fields = header_columns(header)
+                if fields is not None or header_index >= 30:
+                    break
+            else:
+                continue
+            if fields is None:
+                continue
             recognized_sheets.append({
-                "name": sheet.name,
-                "header_row": header_index + 1,
-                "columns": {k: sheet.cell_value(header_index, v) for k, v in fields.items()},
+                "name": sheet.title,
+                "header_row": header_index,
+                "columns": {key: header[index] for key, index in fields.items()},
             })
-            for row_index in range(header_index + 1, sheet.nrows):
-                row = sheet.row_values(row_index)
+            for row_index, row in rows:
                 producer = row[fields["producer"]]
                 energy = row[fields["energy"]]
                 if label(producer) not in {"total electric power industry", "all producers"}:
@@ -90,38 +92,38 @@ def extract(raw):
                     continue
                 source_year = row[fields["year"]]
                 if not re.fullmatch(r"[0-9]{4}(?:\.0)?", str(source_year).strip()):
-                    raise ValueError(f"Invalid year in {sheet.name} row {row_index + 1}")
+                    raise ValueError(f"Invalid year in {sheet.title} row {row_index}")
                 year = int(float(source_year))
                 if year not in YEARS:
                     continue
                 key = state, year
                 if key in results:
                     raise ValueError(f"Duplicate state-year key: {key}")
-                cell = sheet.cell(row_index, fields["value"])
-                if cell.ctype == xlrd.XL_CELL_NUMBER:
-                    if not math.isfinite(cell.value):
+                cell = row[fields["value"]]
+                if type(cell) in (int, float):
+                    if not math.isfinite(cell):
                         raise ValueError(f"Nonfinite generation for {key}")
-                    value = str(int(cell.value)) if cell.value.is_integer() else str(cell.value)
+                    value = str(int(cell)) if int(cell) == cell else str(cell)
                     flag = ""
-                elif cell.ctype in {xlrd.XL_CELL_EMPTY, xlrd.XL_CELL_BLANK}:
+                elif cell is None:
                     value, flag = "", "blank"
-                elif cell.ctype == xlrd.XL_CELL_TEXT and cell.value.strip().upper() in {
+                elif isinstance(cell, str) and cell.strip().upper() in {
                     "", "-", "--", "NA", "N/A", "NM", "W", "D", "*", ".",
                 }:
-                    value, flag = "", cell.value or "blank"
+                    value, flag = "", cell or "blank"
                 else:
-                    raise ValueError(f"Unexpected generation cell for {key}: {cell.value!r}")
+                    raise ValueError(f"Unexpected generation cell for {key}: {cell!r}")
                 results[key] = {
                     "state_code": state, "state_name": STATES[state], "calendar_year": year,
-                    "net_generation_mwh": value, "source_flag": flag, "source_sheet": sheet.name,
-                    "source_row": row_index + 1,
+                    "net_generation_mwh": value, "source_flag": flag, "source_sheet": sheet.title,
+                    "source_row": row_index,
                 }
     finally:
-        workbook.release_resources()
+        workbook.close()
     if set(results) != KEYS:
         raise ValueError(f"Missing state-year keys: {sorted(KEYS - results.keys())}; "
                          f"recognized sheets: {recognized_sheets}")
-    return [results[key] for key in sorted(results)], recognized_sheets, xlrd.__version__
+    return [results[key] for key in sorted(results)], recognized_sheets, openpyxl.__version__
 
 
 def csv_bytes(rows):
@@ -159,11 +161,12 @@ def download():
 def run(output):
     output.mkdir()
     raw, transfer = download()
-    raw_name = f"{digest(raw)}.xls"
+    raw_name = f"{digest(raw)}.xlsx"
     raw_path = output / raw_name
     raw_path.write_bytes(raw)
     (output / "transfer.json").write_text(json.dumps(transfer, indent=2) + "\n", encoding="utf-8")
-    rows, sheets, xlrd_version = extract(raw_path.read_bytes())
+    print(f"RAW {raw_name} {len(raw)} bytes SHA512 {digest(raw, 'sha512')}", flush=True)
+    rows, sheets, openpyxl_version = extract(raw_path.read_bytes())
     normalized = csv_bytes(rows)
     csv_path = output / "net-generation.csv"
     csv_path.write_bytes(normalized)
@@ -193,7 +196,7 @@ def run(output):
         "normalized": {"name": csv_path.name, "bytes": len(normalized), "sha256": digest(normalized)},
         "instrument": {
             "file": "acquire.py", "sha256": digest(Path(__file__).read_bytes()),
-            "python": sys.version.split()[0], "xlrd": xlrd_version, "workbook_headers": sheets,
+            "python": sys.version.split()[0], "openpyxl": openpyxl_version, "workbook_headers": sheets,
             "reproduce": "python3 acquire.py reproduce <workbook> <output.csv>",
         },
         "results": {
