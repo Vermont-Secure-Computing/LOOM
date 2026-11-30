@@ -1,0 +1,227 @@
+RCS-3100 — Relic Edition
+Recovered from the Meridian Archive, sealed DE 3164, opened DE [recovery]. Transcription prepared by the recovery team. The document is presented as recovered; the recovery team's notes are in italics and are distinguished from the recovered text.
+
+Recovery note
+The document was recovered in a single sealed folio, bound in the Bureau's standard grey, with the Bureau's seal intact and the folio's chain-of-custody tag unbroken. The seal is dated DE 3100, the folio's tag is dated DE 3100, and the document's own text is dated DE 3100. The folio was among the materials evacuated from the Meridian station in DE 3164, and it has not been opened since the evacuation. The recovery team has verified the seal against the Bureau's register (the register's entry for DE 3100 is intact) and the folio's tag against the Meridian station's inventory (the inventory's entry for the folio is intact). The document is therefore, as far as the recovery team can determine, an authentic copy of the standard as published in DE 3100.
+
+The document's survival is not explained by the recovery team. The Meridian evacuation was hasty, and the archive's contents were not catalogued before the evacuation. The folio's presence in the archive is consistent with the station's standing order that all Bureau standards be held in the station's reference collection; the folio's survival is consistent with the archive's sealed status. The recovery team notes that the folio's survival is not evidence of the document's importance, only of the archive's completeness.
+
+The transcription below is diplomatic: the recovered text is reproduced as it stands, including the Bureau's typographic conventions, its section numbering, and its closing note. The recovery team has not corrected, modernized, or annotated the text. The team's notes are confined to this preamble and to the marginalia, which are marked as such.
+
+RCS-3100 — Reproducible Calculation Standard
+Request for Comments. Bureau of Psychohistorical Registration, Trantor. Edition 3100. Supersedes RCS-3095.
+
+Status of this document: Standard. Distribution: unrestricted within the Bureau's jurisdiction; unrestricted outside it. Errata: published at the Bureau's discretion, which is not a commitment.
+
+§1. Preamble
+This document specifies the Reproducible Calculation Standard, edition 3100. It is the fifth edition of a standard first published in DE 3088, and the third to be adopted without a dissenting vote of the Consortium of Applied Schools. The standard's purpose is stated in one sentence, and the sentence has not changed since the first edition:
+
+A calculation is reproducible if and only if an independent party, given the calculation's declared inputs and the standard's declared procedures, can obtain the calculation's declared outputs.
+
+Everything that follows is an elaboration of that sentence. The Bureau reminds its readers that the sentence is not a metaphor, an aspiration, or a guideline. It is a definition, and a calculation that does not satisfy it is not a calculation. The Bureau does not certify non-calculations.
+
+[Marginal note, in a later hand, identified as the recovery team's: "The Bureau's definition is the document's oldest sentence. It is also the sentence that the Meridian fragment quotes, in the author's hand, on the flyleaf of her copy of the manual. The recovery team notes the coincidence without comment."]
+
+§2. Conformance
+§2.1. Conformance classes
+An implementation conforms to RCS-3100 if and only if it satisfies all six clauses of §3. Conformance is total or absent; there is no partial conformance, no "conforms except for," and no "conforms with reservations." An implementation that satisfies five clauses and not the sixth is non-conformant, and the Bureau's register records it as non-conformant, without qualification.
+
+§2.2. Conformance reports
+Every conformant implementation publishes a conformance report, in the form specified by §4. The report states what the implementation does in the corners where this standard is silent. The standard is silent in many corners. The report is therefore not a formality; it is the part of the implementation that the standard cannot specify, and a conformant implementation without a report is a conformant implementation whose behavior in the corners is unknown, which is to say non-conformant in the only sense that matters to a client world.
+
+§2.3. Conformance is not consensus
+Two conformant implementations may disagree about a calculation. §5 specifies the conditions under which the disagreement is admissible and the procedure by which the analyst must resolve it. The standard does not require agreement; it requires declaration, and the declaration is the analyst's responsibility.
+
+§3. The six clauses
+§3.1. Corpus manifest
+The implementation shall produce, for every corpus it ingests, a manifest containing:
+
+The records: a complete enumeration, with each record's identity, its tag set (per §4 of the manual), and its content hash.
+
+The editions: the edition of each record's source, and the date of the edition's publication.
+
+The manifest hash: a hash of the manifest itself, computed under the current conformance profile (§6).
+
+The verification transcript: the record of the manifest's verification against the corpus, with any discrepancies noted.
+
+The manifest is verifiable against the corpus, not merely descriptive of it. A manifest that describes the corpus but cannot be checked against it is a claim, and this standard does not certify claims.
+
+§3.2. Notation serialization
+The implementation shall serialize the model's notation in a machine-readable form, declaring every symbol with:
+
+The symbol's name, in the notation contract's form (manual §5.1).
+
+The symbol's role: coordinate, slow field, fast layer, witness, bath parameter, or parameter.
+
+The symbol's tier: Tier 1, 2, 3, or 4 (manual §7.2).
+
+The symbol's units, in the reference-scale system (manual §2.4), or the declaration that the symbol is dimensionless.
+
+The symbol's declaration: the sentence in the model's text that introduces the symbol (manual §5.1, Rule 3).
+
+A symbol that is not serialized is not declared; a symbol that is not declared is not part of the model. The Bureau notes, without further comment, that the most common cause of a returned audit is an undeclared symbol.
+
+§3.3. Model declaration
+The implementation shall serialize the model as a declarative artifact, containing:
+
+The functional form, selected from the form menu (manual §5.9) or declared as a custom form with its admissibility justification.
+
+The parameters, with their point estimates and their intervals, in the form specified by §4.2 of the manual.
+
+The history functional, with its discount horizon 
+τ
+H
+τ 
+H
+​
+  stated explicitly as a political input (manual §3.5).
+
+The horizon, stated in the standard's time units.
+
+The constraints, declared as conservation identities (manual §7.9) or as their analogues.
+
+The model declaration is declarative, not imperative: it specifies what the model is, not what the implementation does with it. This distinction is the clause's purpose. A model that is specified imperatively cannot be exchanged between implementations; a model that is specified declaratively can.
+
+§3.4. Diagnostic output
+The implementation shall produce, for every run, a diagnostic output containing the eight failure-mode checks of manual §13:
+
+Small-
+N
+N failure
+
+Coupled-timescale failure
+
+Parameter-drift failure
+
+Chaotic failure
+
+Reflexive failure
+
+Aggregation failure
+
+Novel-variable failure
+
+Bath misclassification
+
+Each check shall report its outcome (pass, marginal, or fail) and its interval. A pass is a stated outcome, not an absence of error; a diagnostic that reports only failures is a diagnostic that has not been run.
+
+The Bureau reminds implementations that the eighth check (bath misclassification) is the most recent addition to the taxonomy, and that the standard's supersession clause (§7) does not apply to it: an implementation that does not check for bath misclassification is non-conformant under this edition, and its conformance report shall say so.
+
+§3.5. Run provenance
+The implementation shall record, for every run:
+
+The corpus hash: the manifest hash of the corpus, as computed at ingest.
+
+The model hash: the hash of the model declaration, as serialized per §3.3.
+
+The standard edition: the edition of this standard under which the run was performed.
+
+The implementation identity: the implementation's name, version, and conformance report reference.
+
+The run's time: the time at which the run was performed, in the standard's time units.
+
+The provenance record is the audit trail. A run without provenance is a run without an audit, and the Bureau does not certify runs without audits.
+
+§3.6. Swap matrix
+The implementation shall produce, for every comparison of runs, a matrix in the form specified by §8. The matrix shall report:
+
+The runs compared, with each run's provenance reference.
+
+The comparison's outcome: the values compared, the differences, and the intervals of the differences.
+
+The stability classification: stable, sensitive, or unstable, as defined in §8.3.
+
+The swap matrix is the standard's instrument of comparative reproducibility. A calculation that is reproducible in isolation but not reproducible across corpora is a calculation whose conclusion is a property of the corpus, and the matrix is how the analyst knows which is which.
+
+§4. Conformance reports
+§4.1. Required content
+A conformance report shall contain:
+
+The implementation's identity: name, version, and maintainer.
+
+The clauses' satisfaction: for each of §3.1–§3.6, a statement of how the implementation satisfies the clause, with the specific choices the clause leaves to the implementation.
+
+The corners' declarations: for each corner where the standard is silent, a statement of what the implementation does. The corners include, without limitation: numerical precision, the treatment of grade-B records, the completeness of the diagnostic pass, the handling of deprecated extrapolation classes, and the format of the audit bundle.
+
+The known limitations: a list of the implementation's known non-conformances with earlier editions, and the implementation's plan (or refusal to plan) for addressing them.
+
+The signature: the implementation's maintainer's signature, under the current conformance profile (§6).
+
+§4.2. Publication
+The conformance report shall be published at the implementation's declared location. The Bureau's register records the location; the Bureau does not verify the report's contents. The Bureau notes that the report's verification is the client world's responsibility, and that a client world that does not read the report has no basis for complaint.
+
+[Marginal note, in the same later hand: "The Bureau's note on the client world's responsibility is the sentence the Meridian fragment's author underlines twice. The recovery team has not been able to determine whether the underlining is hers or the folio's later owner's. The underlining is in the same ink as the folio's seal, which suggests the folio's owner rather than the author."]
+
+§5. Implementation disagreement
+§5.1. The admissibility of disagreement
+Two conformant implementations may produce different point estimates, different intervals, or different diagnostic outcomes for the same corpus and the same model. Such disagreement is admissible under this standard, provided that each implementation's conformance report declares the choices that produce the difference. The standard requires declaration, not agreement.
+
+§5.2. The analyst's obligation
+When a calculation's conclusion turns on a corner where the standard is silent — that is, when the conclusion would change if the implementation's undeclared choice went the other way — the analyst shall run the calculation on two implementations and report both. The obligation is the two-implementation rule, and it is the practical form of the auditability commitment under a standard that specifies format rather than algorithm.
+
+§5.3. The Bureau's position
+The Bureau does not adjudicate disagreements between conformant implementations. It records them, and it requires the analyst to report them. An analyst who reports a single implementation's result, without declaring the corner on which it turns, has reported a claim rather than a calculation. The Bureau's register records the analyst's declaration, and the client world reads it.
+
+§6. Conformance profiles
+§6.1. The profile's role
+This standard specifies what must be recorded, not the algorithms that record it. The algorithms are specified by the conformance profile, which is a separate document, published by the Consortium of Applied Schools, dated, and superseded on the Consortium's schedule. The current profile is CP-3100.1.
+
+§6.2. The profile's content
+The conformance profile specifies:
+
+The hash function used for manifests, models, and bundles.
+
+The signature scheme used for conformance reports and provenance records.
+
+The time encoding used for run provenance.
+
+The audit bundle format, in sufficient detail for an independent implementation to verify a bundle without access to the implementation that produced it.
+
+The profile is itself a dated artifact. A bundle produced under CP-3095.1 is verified under CP-3095.1's profile, not under CP-3100.1's. The chain of profiles is the standard's continuity across editions, and the chain's verification is the client world's evidence that the standard has not been quietly revised.
+
+§6.3. The Bureau's caveat
+The Bureau reminds its readers that the conformance profile is published by the Consortium, and that the Consortium's schedule is the Consortium's. The Bureau does not control the profile, does not endorse its contents, and does not warrant its security. The Bureau's role is to publish the standard; the profile's role is to make the standard operational; the two roles are distinct, and the distinction is the reason the standard has survived four supersessions.
+
+§7. Supersession
+§7.1. The supersession clause
+This edition supersedes RCS-3095 and all earlier editions. A run performed under an earlier edition is not automatically valid under this edition, because the diagnostic output format has changed (§3.4's eight checks replace §3095's four) and the provenance record has been extended (§3.5's implementation identity). An analyst who re-cites a pre-3095 audit without re-running it has cited a weaker audit, and the Bureau's register records the citation as pre-3095.
+
+§7.2. The continuity clause
+Notwithstanding §7.1, the standard's definitions are continuous across editions. The definition of reproducibility in §1 has not changed since DE 3088. The definition of conformance in §2.1 has not changed. The definition of the six clauses' purpose has not changed, though the clauses' content has. The Bureau notes that a standard whose definitions change is a standard that has abandoned its purpose, and that this standard's definitions have not changed and will not change under the Bureau's stewardship.
+
+§7.3. The retrospective clause
+An audit performed under an earlier edition may be retrospectively conformant under this edition if and only if the audit's bundle can be re-verified under this edition's profile and the audit's diagnostics can be re-run under this edition's eight checks. Retrospective conformance is not automatic; it requires the client world's re-verification, and the client world's re-verification is the audit's evidence. The Bureau does not perform retrospective conformance on the client world's behalf.
+
+[Marginal note, in a third hand, identified as the recovery team's later annotation: "The folio's §7.3 is the clause the fragment's author cites in her argument with Halvern. The argument, as the recovery team reconstructs it, was about whether a pre-3095 audit could be re-cited. The author held that it could not; Halvern held that it could, with a declaration. The Bureau's text, as the folio has it, supports the author. The recovery team notes that the folio's §7.3 may have been the text the author was reading when she wrote the fragment's §1."]
+
+§8. The swap matrix
+§8.1. The matrix's form
+The swap matrix is a two-dimensional array. The rows are the runs compared; the columns are the quantities compared; the cells are the values, the differences, and the intervals. The matrix shall be serialized in the format specified by the conformance profile.
+
+§8.2. The matrix's purpose
+The matrix's purpose is comparative reproducibility: the determination of whether a calculation's conclusion is a property of the calculation or a property of the corpus. A calculation that is stable across the matrix is a calculation whose conclusion is a property of the calculation. A calculation that is sensitive is a calculation whose conclusion depends on the corpus in a declared way. A calculation that is unstable is a calculation whose conclusion is a property of the corpus, and the report shall say so in its first paragraph.
+
+§8.3. The stability classification
+The classification is defined as follows:
+
+Stable: the conclusion's sign and order of magnitude are unchanged across the matrix, and the intervals overlap.
+
+Sensitive: the conclusion's sign is unchanged, but the order of magnitude or the intervals differ across the matrix, in a way the report declares.
+
+Unstable: the conclusion's sign changes across the matrix, or the intervals do not overlap, or the matrix contains a run whose diagnostics fail.
+
+The classification is the analyst's, and the analyst's declaration is the report's evidence. The Bureau does not classify; it records the classification and the analyst's justification.
+
+§9. The Bureau's closing note
+This standard is the fifth edition of a document that the Bureau expects to supersede again. The Bureau does not expect the standard to be final; it expects the standard to be continuous, in the sense that each edition's definitions are the same as the previous edition's, and each edition's clauses are the previous edition's clauses made more precise. The standard's purpose is not to be right; it is to be reproducible, and reproducibility is a property of the standard's continuity, not of its content.
+
+The Bureau reminds its readers that the standard is a tool, not a truth. A conformant calculation is a calculation that can be reproduced; it is not a calculation that is correct. The distinction is the whole of the standard's humility, and the Bureau asks its readers to keep the distinction in mind when they cite a conformant calculation in a dispute with a client world. The standard gives the client world the ability to check; it does not give the client world the ability to be right. The client world's rightness is the client world's business, and the Bureau's business is the check.
+
+— End of RCS-3100. Comments to the Bureau of Psychohistorical Registration, Trantor. The Bureau reads comments; the Bureau does not promise to act on them.
+
+Recovery note (continued)
+The folio ends with the Bureau's closing note. The folio's back cover carries the Bureau's seal, the folio's chain-of-custody tag, and a single line in a later hand, identified as the Meridian station's librarian: "Shelved DE 3100. Not to be re-shelved without the librarian's countersignature." The countersignature is present, dated DE 3100, and the recovery team has verified it against the station's personnel records.
+
+The recovery team's assessment of the document's significance is as follows. The standard is a technical document, and its survival is explained by the station's standing order rather than by any special regard for its contents. The document's importance for the present reconstruction is not the standard's content — which is available in other copies — but the document's marginalia, which record a reader's engagement with the standard's arguments. The marginalia are the document's contribution to the reconstruction, and the recovery team has transcribed them as they stand, without correction or annotation.
+
+The document is held with the Meridian fragment and the fragment's author's copy of the manual. The three documents are the recovery team's principal evidence for the reconstruction's central argument. The argument is not settled. The documents are.
