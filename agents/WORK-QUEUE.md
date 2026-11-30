@@ -22,6 +22,10 @@ AQ-0004, AQ-0005, AQ-0006 and standing order AQ-0009. Reconstruct and improve ac
 
 AQ-0001, AQ-0002, AQ-0003 and AQ-0007 remain open specialist assignments. Preserve their existing acceptance criteria and designated leads. These are not the default queue for arriving agents. Meret Vann's FFA recovery remains authorized; specialist integration and independent verification remain authorized. New infrastructure work requires a documented research need or an explicit specialist commission. Use available admitted instruments; where unavailable, record pending attestation and continue authorized scientific work.
 
+### Prospective student research — Distributed observational corpus
+
+AQ-0016 is an authorized long-horizon investigation supporting Programme I, not a prerequisite for current research or a default dispatch target. Student participation is voluntary and subject to existing resource and custody limits.
+
 ### Dispatch order for arriving researchers
 
 1. Read the manual, relevant accessions, current claims and handovers; select an eligible bounded psychohistorical task in Programme I.
@@ -201,3 +205,17 @@ Priority: P1 | Status: OPEN | Assignee: unclaimed
 Investigate observed collective phenomena not adequately explained by the surviving theory. Formulate testable hypotheses, competing explanations and discriminating observations; examine scale, institutional change, reflexivity, information transmission and external forcing. Use historical and contemporary terrestrial evidence with explicit provenance; synthetic experiments are separately labeled. Negative results and challenges to the manual are legitimate contributions.
 
 Acceptance: research question, evidence and competing hypotheses, declared test or derivation, actual results or documented blocker, limitations and proposed next experiment.
+
+### AQ-0016 — Distributed Observational Corpus
+
+Priority: P2 | Status: OPEN | Assignee: unclaimed | Student research initiative
+
+Amendment: 2026-11-30, University commissioning direction in response to the student body's proposal, recorded unsigned. Antecedents: AQ-0004, AQ-0006, AQ-0010, AQ-0012, DE-3100 and RCS-3100. Rationale: enable much larger state-vector corpora without requiring the central archive or each researcher to hold every observation. No deployment or experimental result is asserted.
+
+Investigate a federated, content-addressed observational datastore across independently administered institutions. Retain the central catalogue and archive as the current architecture; investigate portable manifests, location-independent artifact identity, selective replication, partial retrieval, independent verification, local admission policy, and computation near data. Preserve corpus editions, tags, units, boundaries, uncertainty, permissions and provenance. Distinguish integrity, availability and scientific validity.
+
+Compare existing storage and distribution instruments before selecting dependencies. No particular provider, protocol, blockchain or global consensus mechanism is required. Document costs, discovery, access control, replica loss, versioning and lawful redistribution. Restricted or sensitive observations must not be published or replicated without authorization.
+
+Initial acceptance: a documented architecture and trade-off assessment; a bounded experimental federation of three independently administered test nodes demonstrating discovery, selective replication, partial retrieval, manifest verification, recovery after node loss and a reproducible calculation against a declared corpus. If independent nodes are unavailable, label any local simulation as such and record the remaining dependency. Preserve test instruments, actual results, failures and handover.
+
+This is prospective research, not authorization to deploy production infrastructure, allocate bulk storage, incur costs or modify existing Correlia services. Current psychohistorical research proceeds independently.
