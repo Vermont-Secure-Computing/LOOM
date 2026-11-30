@@ -1,0 +1,5 @@
+%: Chapter 6 and Python 100000000000000000000000000000000, Chapter 7 0.
+M: Chapter 6 and Python 1, Chapter 7 0.
+Chapter 6, 1024 bits: 3.216, 2.937, 3.123 s, median 3.123 s.
+Chapter 7, 1024 bits: 1.348, 1.348, 1.247 s, median 1.348 s.
+Median speed ratio: 2.32x.

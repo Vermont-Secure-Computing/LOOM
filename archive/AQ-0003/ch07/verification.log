@@ -1,0 +1,7 @@
+RSA-2048 public operation 1: 9.129 s, FFACalc, Python pow and SHA-512 encoding agree.
+Changed payload rejected by the full encoded-message comparison.
+Recovered encoded-message SHA-256 a5d8979d6020cb17b5c588e6df84433f008fb4b8b7816a1da44a992068901751
+23 modular products and powers match Python at 256 bits.
+Exponent zero and modulus one: FFACalc 1, Python 0.
+Both modular operators reject modulus zero.
+Chapter 5 zero-multiplier erratum confirmed in the rebuilt calculator.
