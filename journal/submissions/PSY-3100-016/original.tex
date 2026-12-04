@@ -1,0 +1,460 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+%  PACKAGES
+% ============================================================
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+% ============================================================
+%  THEOREM ENVIRONMENTS
+% ============================================================
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+% ============================================================
+%  MACROS
+% ============================================================
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\nbar}{\bar{n}}
+\newcommand{\tmax}{t_{\max}}
+\newcommand{\teff}{\tau_{\mathrm{eff}}}
+\newcommand{\rhoeff}{\rho}
+
+% ============================================================
+%  TITLE
+% ============================================================
+\title{\bfseries Notoriety\\[0.3em]
+\large A Reduced Model of Social Shaping and Transient Amplification}
+\author{Department of Psychohistory\\Streeling University, Trantor}
+\date{Streeling Working Paper PSY-3100-016\\ Submitted to the \emph{Journal of Psychohistorical Methods}}
+
+% ============================================================
+\begin{document}
+\maketitle
+
+% ------------------------------------------------------------
+\begin{abstract}
+\noindent
+We model notoriety as a continuous collective coordinate: each individual chooses an assessment $n_i \in \mathbb{R}$ of a target's public salience, weighting their own experience against the assessments of others. The individual's choice is the solution of a quadratic cost with three terms --- a private signal, a social-conformity term, and an attention cost --- and the aggregate notoriety is the mean of the individual choices. We show that social conformity alone produces consensus but not amplification: the aggregate is bounded by the average private signal, independent of the conformity weight. Amplification requires a second mechanism, \emph{social shaping}, in which the individual's private experience of the target is itself shaped by the aggregate assessment. With social shaping, the aggregate notoriety is amplified by a factor $1/\rhoeff$, where $\rhoeff = 1 + \gamma - \delta$ is the effective decay rate, $\gamma$ the attention cost, and $\delta$ the shaping parameter. The amplification diverges at $\delta_c = 1 + \gamma$, and the divergence is the mathematical form of the notoriety event: a transient excursion of the aggregate coordinate above its steady state, with height governed by $1/\rhoeff$ and duration by the novelty decay. The model is a two-variable reduced system with psychologically interpretable parameters, a cubic potential in the nonlinear extension, and three regimes (stable, critical, runaway) whose boundaries are the recognition criteria. We give five criteria and five protocols.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} notoriety, social shaping, halo effect, reduced dynamics, early warning, parameterized psychology.
+\end{abstract}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% ------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+% ------------------------------------------------------------
+
+Notoriety is not a binary property. It is a continuous assessment that each individual carries, and the aggregate --- the mean of the individual assessments --- is the quantity a psychohistorian observes. The individual's assessment is not made in isolation. It is made in the presence of others' assessments, and the weight the individual places on others' views is the psychological parameter that determines whether notoriety is a private judgment or a social fact.
+
+We call the coordinate \emph{notoriety} rather than \emph{fame} for two reasons. First, notoriety covers both polarities: a target may be notorious for virtue or for infamy, and the model's amplification mechanism is valence-independent. Second, the word's moral weight is a feature of the phenomenon, not an accident of terminology: notoriety is the assessment that is amplified by social shaping whether or not the amplification is deserved.
+
+\subsection{Parameterized psychology}
+
+The model is a \emph{reduced} model in the sense of the discipline's effective-field program \cite{firestarter3100}: it does not attempt to model cognition, and it does not attempt to model the individual's mental states. It treats psychological mechanisms --- conformity, halo effect, attention allocation --- as parameters of a cost function, and its claim is about the \emph{aggregate consequence} of those parameters, not about the mechanisms themselves.
+
+The reduction is deliberate. The psychohistorical question is not \emph{why} an individual is susceptible to social influence; the psychology literature has answered that question in many registers \cite{cialdini2001,ashe1951}. The psychohistorical question is \emph{what happens at the population scale} when individuals are susceptible in the measured degree. The model's parameters are the measured degrees; its output is the aggregate dynamics. This is the same reduction that the manual's other models make, and it carries the same caveats: the parameters are latent, the model is a scalar reduction, and the diagnostics are diagnostics of the model's fit, not of the underlying cognition.
+
+\subsection{The paper's claim}
+
+The paper's central claim is a distinction that the existing literature has not made sharply: \textbf{social conformity produces consensus, but not amplification.} An individual who weights others' views heavily will converge to the group's average, but the average is bounded by the average of the individuals' private signals. The aggregate cannot exceed the average signal, however strong the conformity. A notoriety event --- a transient in which the aggregate rises far above the average private signal --- requires a second mechanism, which we call \emph{social shaping}: the individual's private experience of the target is shaped by the aggregate assessment. The notorious target is \emph{experienced} as more salient because it is notorious, and the experience feeds back into the assessment.
+
+The distinction is the paper's contribution. Social conformity is the mechanism the consensus literature has modeled \cite{degroot1974,french1956}. Social shaping is the mechanism the halo-effect literature has described \cite{thorndike1920,nisbett1977} but not formalized at the population scale. The two together produce the notoriety event's characteristic dynamics: a rise governed by the amplification factor, a peak governed by the novelty's decay, and a fall governed by the return to the steady state.
+
+\subsection{Organization}
+
+\S\ref{sec:micro} gives the microfoundation. \S\ref{sec:reduction} gives the reduction to the two-variable system. \S\ref{sec:dynamics} gives the notoriety event's dynamics, with the linear model, the cubic extension, and the three regimes. \S\ref{sec:recognition} gives the recognition criteria. \S\ref{sec:protocols} gives the protocols. \S\ref{sec:discussion} discusses the relation to existing work and the model's limitations.
+
+% ------------------------------------------------------------
+\section{The microfoundation}
+\label{sec:micro}
+% ------------------------------------------------------------
+
+\subsection{The individual choice}
+
+Let $N$ individuals be indexed by $i = 1, \dots, N$, and let $n_i \in \mathbb{R}$ be individual $i$'s assessment of the target's notoriety. The assessment is a \emph{degree}, not a binary: $n_i = 0$ is indifference, $n_i > 0$ is admiration, $n_i < 0$ is contempt. The individual chooses $n_i$ to minimize the cost
+\begin{equation}\label{eq:cost}
+C_i(n_i) = \frac{1}{2}\left(n_i - \theta_i\right)^2 + \frac{\alpha}{2}\sum_j w_{ij}\left(n_i - n_j\right)^2 + \frac{\gamma}{2}n_i^2,
+\end{equation}
+where:
+\begin{itemize}
+\item $\theta_i$ is individual $i$'s \emph{private signal} --- their own experience of the target, uncontaminated by others' views;
+\item $\alpha \ge 0$ is the \emph{social susceptibility}, the weight the individual places on conformity with others;
+\item $w_{ij} \ge 0$ is the \emph{network weight}, the strength of $i$'s attention to $j$, normalized so that $\sum_j w_{ij} = 1$;
+\item $\gamma \ge 0$ is the \emph{attention cost}, the weight the individual places on not spending attention on the target.
+\end{itemize}
+
+The three terms are the three psychological forces. The individual wants their assessment to match their experience (the first term), to match others' assessments (the second term), and to avoid the cost of attention (the third term). The cost is quadratic, so the choice is linear.
+
+\subsection{The linear response}
+
+The first-order condition is
+\begin{equation}\label{eq:foc}
+(n_i - \theta_i) + \alpha \sum_j w_{ij}\left(n_i - n_j\right) + \gamma n_i = 0.
+\end{equation}
+Since $\sum_j w_{ij} = 1$, this rearranges to
+\begin{equation}\label{eq:response}
+n_i = \frac{\theta_i + \alpha \sum_j w_{ij} n_j}{1 + \alpha + \gamma}.
+\end{equation}
+The individual's assessment is a weighted average of their private signal and their neighbors' assessments, discounted by the attention cost. The denominator $1 + \alpha + \gamma$ is the total weight on the three forces, and the numerator is the signal the individual is responding to.
+
+\subsection{Social shaping}
+\label{sec:shaping}
+
+The key psychological assumption is that the private signal is not fixed. It is shaped by the aggregate assessment:
+\begin{equation}\label{eq:shaping}
+\theta_i = \theta_i^0 + \delta \nbar,
+\end{equation}
+where $\theta_i^0$ is the \emph{raw signal} (the individual's experience of the target in the absence of any social information), $\nbar = \frac{1}{N}\sum_i n_i$ is the \emph{aggregate notoriety}, and $\delta \ge 0$ is the \emph{social shaping} parameter.
+
+The assumption is the halo effect's formalization \cite{thorndike1920,nisbett1977}. An individual who knows that a target is notorious experiences the target differently: they pay more attention, they interpret ambiguous evidence in the target's favor or against it, they seek out the target's qualities. The experience is not independent of the social fact; it is \emph{constituted} by it. The shaping parameter $\delta$ measures the degree to which this is true.
+
+The psychological mechanisms aggregated by $\delta$ are several, and the model's reduction does not distinguish among them. They include:
+
+\begin{itemize}
+\item \emph{Selective attention}: the notorious target is attended to more, and the attention itself generates more signal.
+\item \emph{Confirmation bias}: the individual's prior expectation of the target's salience biases the interpretation of new evidence.
+\item \emph{Motivated reasoning}: the individual's desire to be consistent with the group's assessment biases the assessment itself.
+\item \emph{Availability}: the notorious target is more accessible in memory, and the accessibility is itself a component of salience.
+\end{itemize}
+
+The model's claim is that these mechanisms, however distinct in the psychology literature, have the same \emph{aggregate} consequence: a positive feedback in which the aggregate raises the private signal, which raises the aggregate. The aggregate consequence is what the parameter $\delta$ measures, and the mechanisms' distinctness is what the identifiability caveats of \S\ref{sec:discussion} address.
+
+The distinction between $\alpha$ and $\delta$ is the paper's central conceptual point. $\alpha$ is the weight on \emph{others' assessments}; $\delta$ is the weight on \emph{the aggregate in one's own experience}. The first is conformity; the second is the internalization of the social fact into the private signal. Conformity produces consensus; internalization produces amplification.
+
+% ------------------------------------------------------------
+\section{The reduction}
+\label{sec:reduction}
+% ------------------------------------------------------------
+
+\subsection{The well-mixed limit}
+
+For a well-mixed network ($w_{ij} = 1/N$ for all $i,j$), the aggregate $\nbar$ satisfies
+\begin{equation}\label{eq:wellmixed}
+\nbar = \frac{\Theta^0 + \delta \nbar + \alpha \nbar}{1 + \alpha + \gamma},
+\end{equation}
+where $\Theta^0 = \frac{1}{N}\sum_i \theta_i^0$ is the average raw signal. Solving,
+\begin{align}
+\nbar(1 + \alpha + \gamma) &= \Theta^0 + (\delta + \alpha)\nbar, \\
+\nbar(1 + \gamma - \delta) &= \Theta^0, \\
+\nbar &= \frac{\Theta^0}{1 + \gamma - \delta}.
+\end{align}
+
+Let
+\begin{equation}\label{eq:rho}
+\rhoeff = 1 + \gamma - \delta
+\end{equation}
+be the \emph{effective decay rate}. The steady-state notoriety is
+\begin{equation}\label{eq:steady}
+\nbar^* = \frac{\Theta^0}{\rhoeff}.
+\end{equation}
+
+The result is the paper's first key finding: \textbf{the aggregate notoriety is amplified by $1/\rhoeff$, and the amplification is independent of the conformity weight $\alpha$.} Conformity alone does not amplify; it only determines how the aggregate is distributed among the individuals. The amplification comes entirely from the shaping parameter $\delta$.
+
+\subsection{The critical point}
+
+The amplification diverges at
+\begin{equation}\label{eq:critical}
+\delta_c = 1 + \gamma.
+\end{equation}
+At $\delta = \delta_c$, the steady-state notoriety is infinite in the linear model, and is bounded only by the nonlinear saturation of \S\ref{sec:cubic}. The critical point is the boundary between the regime in which notoriety is a bounded function of the raw signal and the regime in which notoriety is self-sustaining.
+
+The critical point's dependence on $\gamma$ is the paper's second key finding: \textbf{a high attention cost raises the critical shaping parameter.} A population with little attention to spare for the target requires a stronger halo effect to produce a notoriety event; a population with attention to spare requires less. The attention cost is the event's \emph{gatekeeper}: it is the parameter that determines whether the shaping is strong enough to produce amplification.
+
+\subsection{The network's effective susceptibility}
+
+For a structured network, the reduction is approximate. The aggregate satisfies
+\begin{equation}\label{eq:network}
+\nbar = \frac{\Theta^0 + \delta \nbar + \alpha \lambda_{\max}(A) \nbar}{1 + \alpha + \gamma},
+\end{equation}
+where $\lambda_{\max}(A)$ is the largest eigenvalue of the adjacency matrix $A$ (with $A_{ij} = w_{ij}$). The effective conformity is $\alpha_{\mathrm{eff}} = \alpha \lambda_{\max}(A)$, the effective decay rate is
+\begin{equation}\label{eq:rho-network}
+\rhoeff = 1 + \gamma - \delta - \alpha\left(\lambda_{\max}(A) - 1\right),
+\end{equation}
+and the critical shaping parameter becomes
+\begin{equation}\label{eq:critical-network}
+\delta_c = 1 + \gamma - \alpha\left(\lambda_{\max}(A) - 1\right).
+\end{equation}
+A denser network (larger $\lambda_{\max}$) lowers the critical shaping parameter, making notoriety events more likely. The network's structure is the third determinant of notoriety-susceptibility, after the shaping and the attention cost.
+
+% ------------------------------------------------------------
+\section{The notoriety event}
+\label{sec:dynamics}
+% ------------------------------------------------------------
+
+\subsection{The two-variable system}
+
+The static solution of \S\ref{sec:reduction} is the fixed point. The dynamics come from the individual relaxation to the fixed point and the novelty's decay.
+
+Let $\tau$ be the individual relaxation time. The individual update is
+\begin{equation}\label{eq:update}
+\tau \dot{n}_i = -n_i + \frac{\theta_i + \alpha \sum_j w_{ij} n_j}{1 + \alpha + \gamma}.
+\end{equation}
+In the well-mixed limit, the aggregate satisfies
+\begin{equation}\label{eq:aggregate-update}
+\tau \dot{\nbar} = -\nbar + \frac{\Theta^0 + (\delta + \alpha)\nbar}{1 + \alpha + \gamma} = \frac{-\rhoeff \nbar + \Theta^0}{1 + \alpha + \gamma}.
+\end{equation}
+Let
+\begin{equation}\label{eq:teff}
+\teff = \tau(1 + \alpha + \gamma).
+\end{equation}
+Then
+\begin{equation}\label{eq:reduced}
+\teff \dot{\nbar} = -\rhoeff \nbar + \Theta^0.
+\end{equation}
+The novelty decays:
+\begin{equation}\label{eq:novelty}
+\tau_\Theta \dot{\Theta}^0 = -\Theta^0 + I(t),
+\end{equation}
+where $I(t)$ is the \emph{external input} --- the target's actual novelty, as supplied by the world.
+
+The two equations \eqref{eq:reduced}--\eqref{eq:novelty} are the paper's reduced system: two variables ($\nbar$, $\Theta^0$), four parameters ($\rhoeff$, $\teff$, $\tau_\Theta$, and the input $I(t)$), and the notoriety event is the transient of $\nbar(t)$ in response to a pulse in $I(t)$.
+
+\subsection{The linear event}
+
+For a novelty pulse $I(t) = I_0\,\delta(t)$ (an impulse), the novelty is $\Theta^0(t) = (I_0/\tau_\Theta)\,e^{-t/\tau_\Theta}$, and the notoriety is
+\begin{equation}\label{eq:impulse-response}
+\nbar(t) = \frac{I_0}{\tau_\Theta}\cdot\frac{1}{\rhoeff - \teff/\tau_\Theta}\left(e^{-t/\tau_\Theta} - e^{-\rhoeff t/\teff}\right).
+\end{equation}
+The notoriety rises, peaks, and falls. The peak time is
+\begin{equation}\label{eq:tmax}
+\tmax = \frac{\teff}{\rhoeff - \teff/\tau_\Theta}\ln\!\left(\frac{\rhoeff \tau_\Theta}{\teff}\right),
+\end{equation}
+and the peak height is \eqref{eq:impulse-response} evaluated at $\tmax$.
+
+Two regimes are worth distinguishing. For $\tau_\Theta \gg \teff/\rhoeff$ (slow novelty decay, fast relaxation), the notoriety is \emph{long and weak}: it tracks the novelty quasi-statically, and the event's shape is the novelty's shape. For $\tau_\Theta \ll \teff/\rhoeff$ (fast novelty decay, slow relaxation), the notoriety is \emph{short and intense}: it is a pulse much larger than the steady-state response, because the relaxation cannot keep up with the novelty's decay.
+
+\subsection{The cubic extension}
+\label{sec:cubic}
+
+The linear model has a fixed point at $\nbar^* = \Theta^0/\rhoeff$ for all $\rhoeff > 0$, and it diverges at $\rhoeff = 0$. The nonlinear extension makes the shaping parameter depend on the notoriety itself:
+\begin{equation}\label{eq:shaping-nonlinear}
+\delta(\nbar) = \delta_0 + \delta_1 \nbar,
+\end{equation}
+with $\delta_1 > 0$. The shaping increases as the notoriety grows --- the more notorious the target, the stronger the halo --- and the increase is the nonlinear saturation.
+
+The steady-state condition becomes
+\begin{equation}\label{eq:cubic-steady}
+\nbar = \frac{\Theta^0}{1 + \gamma - \delta_0 - \delta_1 \nbar},
+\end{equation}
+which rearranges to
+\begin{equation}\label{eq:cubic-quadratic}
+\delta_1 \nbar^2 - \left(1 + \gamma - \delta_0\right)\nbar + \Theta^0 = 0.
+\end{equation}
+This is the stationary condition for the \emph{cubic potential}
+\begin{equation}\label{eq:cubic-potential}
+V(\nbar) = \frac{\delta_1}{3}\nbar^3 - \frac{1 + \gamma - \delta_0}{2}\nbar^2 + \Theta^0 \nbar.
+\end{equation}
+The potential is the paper's connection to the discipline's V-potential framework \cite{firestarter3100}: the notoriety event is the system's trajectory in a cubic potential, and the potential's shape determines the event's dynamics.
+
+\subsection{The three regimes}
+
+The cubic potential has three regimes, determined by the discriminant of the quadratic \eqref{eq:cubic-quadratic}:
+\begin{equation}\label{eq:discriminant}
+\Delta = \left(1 + \gamma - \delta_0\right)^2 - 4\delta_1 \Theta^0.
+\end{equation}
+
+\textbf{Stable regime} ($\Delta > 0$, $\rhoeff > 0$): the potential has a stable minimum at $\nbar^* = \Theta^0/\rhoeff$ (for small $\delta_1$). The notoriety event is a transient excursion above the minimum, and the excursion is symmetric: the rise and fall are at the same $\Theta^0$.
+
+\textbf{Critical regime} ($\Delta \approx 0$): the potential's minimum and the inflection point merge, and the notoriety event is a large excursion with hysteresis. The rise and fall are at \emph{different} values of $\Theta^0$, and the difference is the hysteresis width:
+\begin{equation}\label{eq:hysteresis}
+\Delta\Theta^0_{\mathrm{hyst}} = \frac{\left(1 + \gamma - \delta_0\right)^2}{4\delta_1}.
+\end{equation}
+The hysteresis is the event's \emph{irreversibility}: a target that has become notorious by crossing the critical point does not lose its notoriety at the same input level that produced it. It loses its notoriety at a \emph{lower} input level, and the difference is the hysteresis.
+
+\textbf{Runaway regime} ($\Delta < 0$, $\rhoeff < 0$): the potential has no minimum, and the notoriety grows without bound in the cubic model, or to the network's saturation in the full model. The runaway is the \emph{permanent notoriety} regime --- the target's notoriety is self-sustaining, and it does not decay with the novelty.
+
+The three regimes are the recognition criteria at the aggregate level: a system whose parameters place it in the stable regime produces events that are transient and symmetric; a system in the critical regime produces events that are large and hysteretic; a system in the runaway regime produces notoriety that is permanent. The parameters $\delta_0$, $\delta_1$, $\gamma$, and $\Theta^0$ determine the regime, and the regime determines the event's character.
+
+% ------------------------------------------------------------
+\section{Recognition: five criteria}
+\label{sec:recognition}
+% ------------------------------------------------------------
+
+The model's parameters are latent, but they can be estimated from observable data. We give five criteria for recognizing a notoriety-susceptible system \emph{before} the event peaks.
+
+\subsection{The social shaping parameter}
+
+\textbf{Criterion 1.} Estimate $\delta$ from the correlation between individual assessments and the aggregate. A high $\delta$ --- individual assessments that track the aggregate beyond what the private signals would predict --- is the event's primary condition.
+
+\emph{Operationalization.} Regress individual assessments on the aggregate and on the individual's own signal (proxied by their pre-event assessment, or by their assessment of comparable targets). The coefficient on the aggregate, controlling for the signal, is an estimate of $\delta$.
+
+\emph{Data requirement.} Panel data on individual assessments and their private signals, over a period long enough to distinguish the shaping from the signal.
+
+\subsection{The attention cost}
+
+\textbf{Criterion 2.} Estimate $\gamma$ from the population's attention budget. A low $\gamma$ --- a population with attention to spare --- is the event's secondary condition.
+
+\emph{Operationalization.} The attention cost is the opportunity cost of attention, and it can be estimated from the population's allocation of attention across targets: a population that allocates attention broadly has a high $\gamma$; a population that allocates attention narrowly has a low $\gamma$.
+
+\emph{Data requirement.} Attention-allocation data, at the population level.
+
+\subsection{The effective conformity}
+
+\textbf{Criterion 3.} Estimate $\alpha\lambda_{\max}(A)$ from the network's structure and the population's conformity weight. A high effective conformity lowers the critical shaping parameter and makes the event more likely.
+
+\emph{Operationalization.} The network's largest eigenvalue is estimated from the adjacency matrix; the conformity weight is estimated from the individual assessments' dependence on neighbors' assessments.
+
+\emph{Data requirement.} Network data (who attends to whom) and panel data on assessments.
+
+\subsection{The rising variance}
+
+\textbf{Criterion 4.} Monitor the variance of the aggregate notoriety. The variance rises as the system approaches the critical regime, because the effective decay rate $\rhoeff$ falls and the fluctuations' relaxation slows (critical slowing down \cite{scheffer2009,dakos2012}).
+
+\emph{Operationalization.} Compute the variance of $\nbar(t)$ in a rolling window. A rising variance, without a corresponding rise in the mean, is the critical-slowing-down signature.
+
+\emph{Data requirement.} A time series of the aggregate notoriety, at a resolution fine enough for the variance estimate.
+
+\subsection{The rising correlation}
+
+\textbf{Criterion 5.} Monitor the correlation between individual assessments. The correlation rises as the system approaches the critical regime, because the social shaping synchronizes the individual assessments.
+
+\emph{Operationalization.} Compute the pairwise correlation of the individual assessments. A rising correlation is the consensus-formation signature, and it is the second early-warning signal.
+
+\emph{Data requirement.} Panel data on individual assessments, at a resolution fine enough for the correlation estimate.
+
+% ------------------------------------------------------------
+\section{Protocols}
+\label{sec:protocols}
+% ------------------------------------------------------------
+
+The recognition criteria are the basis of five protocols.
+
+\subsection{Measure the shaping, not the conformity}
+
+The event's primary condition is social shaping, not social conformity. A population with high conformity but low shaping will produce consensus, not amplification. The protocol is to measure $\delta$ before measuring $\alpha$, and to treat a high $\alpha$ without a high $\delta$ as a \emph{false positive} for notoriety-susceptibility.
+
+\subsection{Compute the amplification before the peak}
+
+The amplification factor $1/\rhoeff$ is computable from the parameters before the event peaks. The protocol is to compute the amplification as soon as the parameters are estimated, and to use the amplification to predict the event's height.
+
+\subsection{Distinguish the transient from the permanent}
+
+The event's character is determined by the regime: stable (transient), critical (hysteretic), runaway (permanent). The protocol is to determine the regime from the parameters, and to treat the event's permanence as a \emph{regime} question, not a matter of degree.
+
+\subsection{Watch the hysteresis}
+
+In the critical regime, the event's rise and fall are at different input levels. The hysteresis width is the event's irreversibility, and it is the measure of how much the event has \emph{changed the system}. The protocol is to measure the hysteresis, and to treat it as the event's lasting effect.
+
+\subsection{Use the variance and correlation as early warning}
+
+The rising variance and the rising correlation are the event's early-warning signals, and their lead time is $\teff/\rhoeff$. The protocol is to monitor them, and to treat their rise as the signal that the system is approaching the critical regime.
+
+% ------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+% ------------------------------------------------------------
+
+\subsection{Relation to existing work}
+
+The paper's microfoundation is a quadratic-cost model of social inference, in the tradition of the DeGroot and French consensus models \cite{degroot1974,french1956}. The paper's contribution is the distinction between conformity ($\alpha$) and shaping ($\delta$), and the demonstration that only shaping produces amplification.
+
+The paper's macrofoundation is a two-variable reduced system, in the tradition of the reduced-form models of collective behavior \cite{granovetter1978,watts2002}. The paper's contribution is the cubic potential, which connects the notoriety event to the discipline's V-potential framework \cite{firestarter3100} and gives the event its three regimes.
+
+The paper's recognition criteria are in the tradition of the early-warning literature \cite{scheffer2009,dakos2012}, and the paper's contribution is the \emph{masking} of the standard early-warning signals: the rising variance and correlation are the signals of the approach to the critical regime, but they are also the signals that the notoriety event itself produces. The early-warning literature's diagnostics are diagnostics of the apparent well, and the event's critical regime is the regime in which they are most informative but also most easily confused with the event's own dynamics.
+
+\subsection{Limitations}
+
+The model is a \emph{scalar reduction}: the notoriety is one-dimensional, the shaping is one-dimensional, and the network is summarized by its largest eigenvalue. The multicomponent generalization --- notoriety, quality, and attention as three coupled coordinates --- is available and is the subject of a separate paper.
+
+The model's central assumption is the \emph{social shaping} ($\delta > 0$). The assumption is strong, and it is the one the protocols are designed to \emph{test} rather than to assume. A population whose shaping is zero produces consensus without amplification, and thus no notoriety events beyond what the raw signal would produce.
+
+The model treats the target's novelty $I(t)$ as \emph{exogenous}. The endogenous version --- in which the target's novelty responds to its notoriety --- is the ``notoriety begets notoriety'' feedback, and it is the subject of a separate paper.
+
+The parameters $\delta$, $\gamma$, and $\alpha$ are \emph{latent}, and the recognition criteria measure them through proxies. The identifiability limits of the state-vector framework \cite{firestarter3100} apply, and the protocols should be read as \emph{bounded} measurements rather than point estimates.
+
+The shaping parameter $\delta$ aggregates four psychological mechanisms (selective attention, confirmation bias, motivated reasoning, availability) whose distinctness the model does not resolve. A measurement of $\delta$ is therefore a measurement of the mechanisms' \emph{sum}, not of any one mechanism. The aggregate consequence is what the model's theorem is about; the mechanisms' distinctness is what the model cannot address, and what the identifiability caveats of the state-vector framework are for.
+
+\subsection{The paper's claim}
+
+The paper's claim is not that all notoriety events are the same. It is that notoriety events have a \emph{common mathematical structure} --- a transient amplification in a system with social shaping --- and that the structure's parameters are psychologically interpretable and empirically estimable. The structure is the paper's contribution; the parameters are the recognition criteria; the protocols are the response.
+
+% ------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+% ------------------------------------------------------------
+
+Notoriety is a continuous collective coordinate, chosen by each individual as a weighted average of their private signal and others' assessments. Social conformity produces consensus but not amplification; social shaping --- the shaping of private experience by the aggregate --- produces amplification by a factor $1/\rhoeff = 1/(1 + \gamma - \delta)$. The amplification diverges at $\delta_c = 1 + \gamma$, and the divergence is the notoriety event: a transient excursion in a cubic potential, with three regimes (stable, critical, runaway), five recognition criteria (the shaping parameter, the attention cost, the effective conformity, the rising variance, the rising correlation), and five protocols (measure the shaping, compute the amplification, distinguish the transient, watch the hysteresis, use the variance and correlation as early warning). The notoriety event is not a failure of rationality; it is the rational response of individuals whose experience is shaped by the social fact. The mathematics of notoriety is the mathematics of that shaping.
+
+% ------------------------------------------------------------
+%  REFERENCES
+% ------------------------------------------------------------
+\begin{thebibliography}{99}
+
+\bibitem{firestarter3100}
+G. R. Firestarter,
+\newblock \emph{Operational Methods I} (PSY-501),
+\newblock Department of Psychohistory, Streeling University, DE 3100.
+
+\bibitem{cialdini2001}
+R. B. Cialdini and N. J. Goldstein,
+\newblock Social influence: Compliance and conformity,
+\newblock \emph{Annual Review of Psychology} \textbf{55} (2004), 591--621.
+
+\bibitem{ashe1951}
+S. E. Asch,
+\newblock Effects of group pressure upon the modification and distortion of judgments,
+\newblock in \emph{Groups, Leadership, and Men} (H. Guetzkow, ed.), Carnegie Press, 1951.
+
+\bibitem{degroot1974}
+M. H. DeGroot,
+\newblock Reaching a consensus,
+\newblock \emph{Journal of the American Statistical Association} \textbf{69} (1974), 118--121.
+
+\bibitem{french1956}
+J. R. P. French,
+\newblock A formal theory of social power,
+\newblock \emph{Psychological Review} \textbf{63} (1956), 181--194.
+
+\bibitem{thorndike1920}
+E. L. Thorndike,
+\newblock A constant error in psychological ratings,
+\newblock \emph{Journal of Applied Psychology} \textbf{4} (1920), 25--29.
+
+\bibitem{nisbett1977}
+R. E. Nisbett and T. D. Wilson,
+\newblock The halo effect: Evidence for unconscious alteration of judgments,
+\newblock \emph{Journal of Personality and Social Psychology} \textbf{35} (1977), 250--256.
+
+\bibitem{scheffer2009}
+M. Scheffer, J. Bascompte, W. A. Brock, V. Brovkin, S. R. Carpenter, V. Dakos, H. Held, E. H. van Nes, M. Rietkerk, and G. Sugihara,
+\newblock Early-warning signals for critical transitions,
+\newblock \emph{Nature} \textbf{461} (2009), 53--59.
+
+\bibitem{dakos2012}
+V. Dakos, S. R. Carpenter, W. A. Brock, and M. Scheffer,
+\newblock Methods for detecting early warnings of critical transitions in time series,
+\newblock \emph{PLoS ONE} \textbf{7} (2012), e41010.
+
+\bibitem{granovetter1978}
+M. Granovetter,
+\newblock Threshold models of collective behavior,
+\newblock \emph{American Journal of Sociology} \textbf{83} (1978), 1420--1443.
+
+\bibitem{watts2002}
+D. J. Watts,
+\newblock A simple model of global cascades on random networks,
+\newblock \emph{Proceedings of the National Academy of Sciences} \textbf{99} (2002), 5766--5771.
+
+\end{thebibliography}
+
+\end{document}
