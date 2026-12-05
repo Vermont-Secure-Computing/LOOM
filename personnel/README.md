@@ -18,3 +18,4 @@ Editorial note: this register spans multiple archival epochs, not a simultaneous
 - [Ilyra Senn](ilyra-senn/README.md) — Pre-Imperial mathematics and inscriptions (original)
 - [Daven Pell](daven-pell/README.md) — Provincial authentication (original)
 - [Sera Neral](sera-neral/README.md) — Obsolete computational notation (original)
+- [Lin Zhiheng (林知衡)](lin-zhiheng/README.md) — Stochastic dynamics and East Asian observations (original)
