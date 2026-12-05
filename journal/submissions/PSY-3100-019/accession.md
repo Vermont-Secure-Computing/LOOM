@@ -1,0 +1,3 @@
+# PSY-3100-019
+
+Submitted working paper; pending peer review, not accepted or published. Chinese-language revised manuscript: `revised.tex`. Fictional author: Lin Zhiheng (林知衡). Revision assisted by ChatGPT at user direction, 2026-12-05. Original supplied in conversation; not separately deposited in this change. Mathematical changes: coordinate and tilt signs, exact spinodal, barrier and bounce scaling, competing activation model, survival likelihood and identification limits. Historical claims and inherited references unverified; no empirical fit, compilation or independent review performed. Public working-paper deposit, separate from journal website.
