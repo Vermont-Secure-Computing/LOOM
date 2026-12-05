@@ -1,0 +1,113 @@
+% !TEX program = xelatex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,fontspec,xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\usepackage{hyperref}
+\newtheorem{proposition}{命题}[section]
+\newcommand{\Meff}{M_{\mathrm{eff}}}
+\newcommand{\hb}{\hbar_{\mathrm{psych}}}
+\title{\bfseries 城市烟花爆竹燃放政策：\\[0.3em]\large 倾斜双势阱中的亚稳态转变与有效隧穿模型}
+\author{林知衡（Lin Zhiheng）\\川陀斯特里林大学心理史学系}
+\date{斯特里林工作论文 PSY-3100-019\\提交至《心理史学研究杂志》\\Journal of Psychohistorical Research}
+\begin{document}
+\maketitle
+\begin{abstract}
+本文提出一个倾斜双势阱模型，用于描述中国城市春节烟花爆竹燃放倾向的亚稳态转变。通过修正集体坐标的符号约定，推导精确的旋节阈值、临界势垒及有效欧几里得作用量的渐近标度，并建立非齐次风险率与城市面板数据之间的联系。2017年前后的政策变化被视为待检验的候选拐点，而非已证实的隧穿事件。有效隧穿、随机激活及确定性失稳是竞争模型；现有政策计数不足以区分三者。本文属于理论参数化研究，尚未进行经验拟合。
+\par\textbf{关键词：} 烟花爆竹；双势阱；亚稳态；有效隧穿；政策拐点。
+\end{abstract}
+\section{引言}
+原始政策叙述指出，2017年前后多地由限放转向禁放，随后部分地区出现政策松动。原稿报告2017年444个城市禁放、764个城市限放，2018年803个县级以上城市禁放。这些数字及其统计口径尚待原始资料核验，不能直接构成同口径时间序列。本文保留这一历史问题，但不将政策出台等同于居民行为转变。
+\section{坐标、势与旋节}
+令 $p$ 为居民愿意燃放的比例，定义
+\[
+q=\log\frac{1-p}{p},\qquad p=(1+e^q)^{-1}.
+\]
+于是负坐标对应燃放倾向，正坐标对应不燃放倾向。设
+\[
+V(q;\Delta)=\frac{\lambda}{4}(q^2-q_0^2)^2-\frac{\Delta}{2q_0}q,\quad
+\lambda,q_0>0,\quad\Delta\ge0.
+\]
+正倾斜降低右阱相对能量。零倾斜势垒为 $V_b=\lambda q_0^4/4$。令 $x=q/q_0$、$d=\Delta/(2\lambda q_0^4)$，驻点满足 $x^3-x=d$。
+\begin{proposition}
+当 $0<\Delta<\Delta_c=4\lambda q_0^4/(3\sqrt3)$ 时，存在三个驻点 $q_a<q_s<q_b$，分别为亚稳极小值、鞍点及稳定极小值。左阱在 $\Delta_c$ 处消失。
+\end{proposition}
+\begin{proof}
+$V'=\lambda q(q^2-q_0^2)-\Delta/(2q_0)$，$V''=\lambda(3q^2-q_0^2)$。左阱与鞍点合并于 $q_c=-q_0/\sqrt3$；代入 $V'=0$ 即得阈值。三次方程判别式 $4-27d^2>0$ 保证三个不同实根，曲率确定其稳定性。
+\end{proof}
+令 $\epsilon=1-\Delta/\Delta_c$，$y=q-q_c$，$a=(\Delta_c-\Delta)/(2q_0)$，$b=\sqrt3\lambda q_0$。则
+\[
+V'(q_c+y)=a-by^2+\lambda y^3.
+\]
+当 $\epsilon\downarrow0$，$q_a=q_c-\sqrt{a/b}+O(a)$，$q_s=q_c+\sqrt{a/b}+O(a)$，因此
+\[
+B=V(q_s)-V(q_a)=\frac{4a^{3/2}}{3\sqrt b}+O(a^2),
+\qquad V''(q_a)\sim2\sqrt{ab}.
+\]
+势垒按 $\epsilon^{3/2}$ 消失，局部曲率按 $\epsilon^{1/2}$ 消失。
+\section{有效质量与隧穿假设}
+取
+\[
+\Meff(q)=M_f+(M_b-M_f)\frac{1+\tanh(q/\ell)}2
++2\kappa_0 e^{-q^2/(2\sigma^2)},
+\]
+其中 $M_f,M_b,\ell,\sigma>0$，$\kappa_0\ge0$。质量始终为正。重订约摩擦在此仅被参数化为惯性项；真实耗散需另行建模。
+在冻结倾斜的近似下，定义欧几里得作用量
+\[
+S_E[q]=\int\left[\tfrac12\Meff(q)\dot q^2+V(q)-V(q_a)\right]\,d\tau.
+\]
+由守恒量 $\tfrac12\Meff\dot q^2=V(q)-V(q_a)$，取鞍点右侧满足 $V(q_t)=V(q_a)$ 的首个转向点，得到往返 bounce：
+\[
+S_B=2\int_{q_a}^{q_t}\sqrt{2\Meff(q)[V(q)-V(q_a)]}\,dq.
+\]
+零倾斜、常质量 $M$ 时，单程 instanton 作用量为 $2\sqrt{2M\lambda}\,q_0^3/3$；正倾斜 bounce 的零倾斜极限为其两倍。两者不可混用。
+\begin{proposition}
+若质量在 $q_c$ 附近光滑且严格为正，则
+\[
+S_B\sim \frac{24\sqrt2}{5}\sqrt{\Meff(q_c)}\,a^{5/4}b^{-3/4}.
+\]
+\end{proposition}
+\begin{proof}
+设 $r=\sqrt{a/b}$、$z=y/r$。领先阶势差为
+$ar(2-z)(z+1)^2/3$，转向点为 $z=2$，左阱为 $z=-1$。代入积分并利用
+$\int_{-1}^2(z+1)\sqrt{(2-z)/3}\,dz=12/5$ 即得结果。
+\end{proof}
+假设有效风险率 $\Gamma_Q=A_Q\exp(-S_B/\hb)$，其中 $\hb>0$ 具有作用量量纲，并非物理普朗克常数。近旋节有 $S_B\propto\epsilon^{5/4}$。该渐近式描述作用量而非保证指数速率在旋节附近仍有效；当 $S_B/\hb$ 不大时，半经典近似失效。
+\section{竞争动力学与可观测风险}
+经典竞争模型为过阻尼扩散
+\[
+dq=-\mu V'(q;\Delta(t))dt+\sqrt{2\mu D}\,dW_t,
+\]
+其中 $\mu,D>0$。高势垒、缓慢倾斜条件下，Kramers 风险率近似为
+\[
+\Gamma_K=\frac{\mu}{2\pi}\sqrt{V''(q_a)|V''(q_s)|}\exp(-B/D).
+\]
+其指数势垒标度为 $\epsilon^{3/2}$，不同于有效隧穿的 $5/4$。指数敏感性本身不能区分两种机制。第三种模型为确定性动力学 $\dot q=-\mu V'$，允许旋节失稳及动态延迟。
+对给定风险率 $\Gamma(t)$，首次转变的生存概率为
+\[
+P(T>t\mid T>t_0)=\exp[-\int_{t_0}^t\Gamma(u)\,du].
+\]
+年度观测窗口 $[t,t+1]$ 内的条件转变概率为 $1-\exp[-\int_t^{t+1}\Gamma(u)du]$。所谓可观测阈值必须依赖窗口长度、检测概率和预设概率标准，不是普适的材料常数。
+\section{经验识别与2017年候选拐点}
+建议构建城市年度面板，分别记录政策状态、执法强度、居民意愿调查、实际燃放代理量及空气质量。政策强度 $\Delta_i(t)$ 应由独立政策文本及执法指标构造，不应直接以待解释的禁放城市计数替代。若政策响应居民行为或污染，外生性必须另行论证。
+设 $H_{it}=\int_t^{t+1}\Gamma_i(u)du$，$Y_{it}$ 为尚未转变城市在该窗口首次发生转变的指标。区间删失似然贡献为
+\[
+\ell_{it}=Y_{it}\log(1-e^{-H_{it}})-(1-Y_{it})H_{it}.
+\]
+允许城市异质性、右删失及政策逆转；逆转需另建反向风险率。用留出城市和年份比较三类模型的预测对数得分，并报告参数不确定性。2017年是否为拐点，应由独立变化点分析及样本外验证决定。仅凭原稿的全国计数无法估计 $\hb$ 或识别临界指数。
+\section{控制诱导亚稳态与政策逆转}
+纯倾斜模型固定 $\lambda,q_0$；控制诱导的结构变化可通过 $\lambda(t),q_0(t)$ 或额外慢变量表达。政策放松可以使左阱重新出现，但不保证系统返回左阱：回返仍取决于初始状态、反向势垒、噪声及观察时间。传统惯习是否受到侵蚀是经验问题，而非由双阱模型直接推出。
+\section{局限与结论}
+本文提供一个可检验的理论框架，而非对中国政策史的因果证明。历史数字、原稿文献及政策时间线尚未独立核验；未进行拟合、模拟或同行评审。模型的贡献在于精确旋节条件、势垒与作用量的不同临界标度，以及将竞争机制转化为可比较的风险模型。
+\begin{thebibliography}{99}
+\bibitem{firestarter3100} G. R. Firestarter, \emph{Operational Methods I} (PSY-501), Streeling University, DE 3100. （虚构档案文献）
+\bibitem{kramers} H. A. Kramers, Brownian motion in a field of force and the diffusion model of chemical reactions, \emph{Physica} 7 (1940), 284--304.
+\bibitem{coleman} S. Coleman, The fate of the false vacuum: Semiclassical theory, \emph{Physical Review D} 15 (1977), 2929--2936.
+\bibitem{zhou2024} 周群峰，今年春节，能不能放炮？，《中国新闻周刊》，2024年1月8日。（原稿所列，待核验）
+\bibitem{wei2025} 魏玉笛，烟花爆竹全面禁放对空气质量的影响——基于北京市“禁放令”演变的实证分析，西南财经大学硕士学位论文，2025。（原稿所列，待核验）
+\bibitem{chinadaily2006} End of ban lights fuse of festive fun, \emph{China Daily}, 2006-01-25. （原稿所列，待核验）
+\bibitem{chinadaily2011} Explosion of fireworks an echo of China's past, \emph{China Daily}, 2011-01-31. （原稿所列，待核验）
+\bibitem{chinareview2026} Targeted environmental policy and public welfare: Evidence from fireworks deregulation in China, \emph{China Economic Review} 96 (2026), 102668. （原稿所列，待核验）
+\bibitem{guizhou2024} 广集民意考量爆竹的“禁”与“限”，《贵州日报》，2024-12-31。（原稿所列，待核验）
+\end{thebibliography}
+\end{document}
